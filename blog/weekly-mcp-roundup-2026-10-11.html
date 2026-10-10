@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly MCP Roundup: 286 Official Servers, the China Platform Gap and an Audit of 15,465 Servers (Oct 11, 2026) | HermesBee</title>
+<meta name="description" content="Weekly MCP roundup (Oct 11, 2026): a 286-entry official MCP server census, the China platform gap, an audit of 15,465 public servers, and name-based desktop control.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hermesbee.com/blog/weekly-mcp-roundup-2026-10-11">
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.75;color:#1a1a2e;background:#f8fafc}
+a{color:#6366f1}h1{font-size:1.9rem;line-height:1.3}h2{margin-top:36px;font-size:1.3rem}
+.meta{color:#64748b;font-size:.9rem;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:24px}
+code{background:#eef2ff;padding:2px 6px;border-radius:4px;font-size:.9em}
+table{border-collapse:collapse;width:100%;margin:16px 0}th,td{border:1px solid #e2e8f0;padding:8px 12px;text-align:left;font-size:.95rem}
+th{background:#eef2ff}.back{color:#64748b;text-decoration:none;font-size:.9rem}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Weekly MCP Roundup: 286 Official Servers, the China Platform Gap and an Audit of 15,465 Servers (Oct 11, 2026)",
+  "datePublished": "2026-10-11",
+  "author": {"@type": "Organization", "name": "HermesBee Team"},
+  "publisher": {"@type": "Organization", "name": "HermesBee", "url": "https://hermesbee.com"}
+}
+</script>
+<link rel="alternate" hreflang="en" href="https://hermesbee.com/blog/weekly-mcp-roundup-2026-10-11">
+<link rel="alternate" hreflang="zh" href="https://hermesbee.com/zh/blog/weekly-mcp-roundup-2026-10-11">
+<link rel="alternate" hreflang="x-default" href="https://hermesbee.com/blog/weekly-mcp-roundup-2026-10-11">
+</head>
+<body>
+<a class="back" href="https://hermesbee.com/">← HermesBee Home</a>
+<h1>Weekly MCP Roundup: 286 Official Servers, the China Platform Gap and an Audit of 15,465 Servers (Oct 11, 2026)</h1>
+<div class="meta">By <strong>HermesBee Team</strong> · Developer Tools · October 11, 2026 · 6 min read</div>
+
+<p>This week the MCP story is less about protocol changes and more about the shape of the supply. A <strong>286-entry directory of vendor-official MCP servers</strong> landed as a usable census. A cross-source list of <strong>large Chinese platforms that still ship no official MCP server</strong> got sharper — just as a Chinese brand opened an MCP competition. And a security firm published an audit of <strong>15,465 public servers</strong> that found critical gaps at scale. Nothing in the spec moved; the market did.</p>
+
+<h2>The official-server census, and the habit it enables</h2>
+<p><strong>VoltAgent/official-mcp-servers</strong> (~270★, MIT) collects 286 MCP servers that are either vendor-official or widely adopted, each with a link to the vendor's own documentation. It covers cloud and DevOps, databases, observability, browsers, search, security, productivity, finance, messaging, media and design.</p>
+<p>The value is not the list — it is the <em>diff</em>. A directory like this turns "what should I build next?" into a weekly comparison:</p>
+<ul>
+<li>snapshot the entry count and the newest additions once a week;</li>
+<li>filter for categories where no official server exists yet;</li>
+<li>check demand on that category before building anything;</li>
+<li>ship the missing server, then keep it in the diff feed so you notice when the vendor catches up.</li>
+</ul>
+<p>That last step matters. An official entry appearing in the same category is your exit signal, not a surprise.</p>
+
+<h2>The open supply is now geographic</h2>
+<p>Two independent Chinese sources put the gap in plain terms: Taobao, JD.com, Pinduoduo, Meituan, Didi, Ele.me, Ctrip, WeChat, Xiaohongshu and Douyin all still have <strong>no official MCP server</strong>. The platforms that do ship one are a short list — Amap, Alipay (payment receipt only, no agent-initiated payment), Tencent Maps, WeRead, Baidu's search/cloud-drive/maps, MiniMax's multimodal endpoints.</p>
+<p>The same structural caution exists in the US: large app companies treat MCP as a traffic-entry question and wait. That is not a gap that closes by itself.</p>
+<p>The counter-signal is more interesting. Six to seven small repositories appeared in one collection cycle, all tagged <strong>"MCD Developer Innovation Challenge 2026 / 1024 Programmer's Day"</strong>: a McDonald's event radar (~68★), a coupon-combo optimiser (~62★), a deal strategist (~32★), a points-vault that discounts loyalty points to present value (~17★), plus a few more. Their individual quality is modest. The signal is that <strong>a Chinese brand is now running an MCP competition</strong>, and the winning shape is consistent: <em>one MCP server + one Agent Skill + one visual output</em>. That three-part package is a template worth copying before the contest season ends.</p>
+
+<h2>What an audit of 15,465 servers found</h2>
+<p>Security is no longer a side note. OX Security's October 2026 review of <strong>15,465 public MCP servers</strong> reported critical gaps at scale, and NSA/CISA guidance for MCP deployments now exists. Three practical consequences:</p>
+<ul>
+<li><strong>Audit tooling is a real product category.</strong> <code>mcp-audit-tool</code> (~184★) scans configs and code for tool poisoning, rug pulls and leaked keys — a CLI, not a SaaS.</li>
+<li><strong>A gateway is not an auditor.</strong> Middleware like mcpdelta (~80★) proxies calls and claims large token savings, but proxying traffic and proving a server is safe are different jobs.</li>
+<li><strong>Write your own checklist anyway.</strong> The spec's threat-model v1.0 covers prompt injection through tool output, supply-chain risk and privilege escalation. Pin versions, scope filesystem access, and never trust a tool description — the longer version is in our <a href="https://hermesbee.com/blog/mcp-server-security-guide-2026">MCP server security guide</a>.</li>
+</ul>
+<p>Scale, for context, is roughly <strong>15,930 public servers across four registries</strong> (mid-2026), ~<strong>97 million monthly SDK downloads</strong>, <strong>78% of enterprise AI teams reporting MCP in production</strong> and <strong>28% of the Fortune 500 running at least one server</strong>. At that size the interesting question stops being "does MCP exist" and becomes "which of these 15,000 can I trust".</p>
+
+<h2>Agents are reaching the desktop, through the accessibility tree</h2>
+<p>The most useful new servers this week are not web tools. They are Windows UI Automation servers that click by <em>name</em> instead of guessing pixel coordinates — <strong>FlaUI-MCP</strong> (~103★) takes an accessibility snapshot and hands back element references, and <strong>mcp-windows</strong> (~111★) stays stable across DPI, theme and resolution changes.</p>
+<p>One detail is worth stealing regardless of platform: mcp-windows ships a CLI twin (<code>wincli</code>) so the agent can discover tools with <code>--help</code> instead of loading every tool schema into context. Every MCP server pays a schema tax on every conversation; a shell entry point lets the model pay it only when it needs a specific tool.</p>
+
+<h2>Transport reality and the GEO angle</h2>
+<p>Two consistent findings from this month's community data: <strong>Playwright is the most-referenced MCP server of 2026</strong> (ahead of GitHub and Figma), and <strong>HTTP transport has won in cloud deployments</strong> while stdio remains the fastest local option. A third one is easy to miss: when Google's AI Overviews answer "best MCP servers", they quote a small number of <em>curated lists</em> rather than indexing thousands of repos. Structure and entity density in a public list are themselves a discovery channel now — which is why we keep publishing these roundups.</p>
+
+<h2>Where the open supply still is</h2>
+<ul>
+<li><strong>Non-English, non-US platforms.</strong> Regional-EU and Middle-East e-commerce MCPs are appearing from hobbyists, not vendors — the same shape as the China gap.</li>
+<li><strong>Official-MCP gap categories.</strong> Diff the 286-entry directory weekly and pick categories with demand but no vendor entry.</li>
+<li><strong>MCP security audit and enforcement.</strong> Tooling exists at CLI level; nothing owns policy, allow-lists and per-server quotas for a team.</li>
+<li><strong>Evidence-first execution layers.</strong> Middleware that batches a task into one program, supports undo and schedules runs is being promised; almost nothing is downloadable yet.</li>
+</ul>
+
+<h2>How we evaluate MCP servers</h2>
+<p>Unchanged, and this week's audit sharpened it: does it handle the messy 30% — anti-bot walls and dynamic pages (see our <a href="https://hermesbee.com/blog/how-to-bypass-cloudflare-web-scraping-2026">Cloudflare guide</a>)? Does it run locally and bill once rather than meter every call? Does it return structure instead of raw HTML, since raw HTML is a context tax on every call (see the <a href="https://hermesbee.com/blog/best-mcp-servers-for-web-scraping-2026">MCP scraping guide</a>)? And does it pass a security review before it touches your data? Last week's edition: <a href="https://hermesbee.com/blog/weekly-mcp-roundup-2026-10-04">Oct 4 MCP roundup</a>.</p>
+
+<h2>HermesBee's take</h2>
+<p>All four signals point the same way. A 286-entry official directory means the interesting work is in the categories vendors have not covered. The audit of 15,465 servers means "local, auditable, pinned" is a buying criterion now, not a preference. And name-based desktop control with an on-demand CLI shows that the lean server wins the context argument. That is the architecture behind <a href="https://hermesbee.com/products/unified-scraper-mcp">Unified Scraper MCP</a>, <a href="https://hermesbee.com/products/cf-bypass-browser-mcp">CF Bypass Browser MCP</a>, <a href="https://hermesbee.com/products/llm-scraper-mcp">LLM Scraper MCP</a> and the rest of the <a href="https://hermesbee.com/products/">catalog</a>: local, buy-once, no account, no per-call meter.</p>
+
+<h2>Summary</h2>
+<p>This week in MCP: a 286-entry census of vendor-official servers and the weekly-diff habit it enables; a China platform gap that now spans Taobao, JD, Meituan, WeChat, Xiaohongshu and Douyin, plus a brand-run MCP competition as the counter-signal; an audit of 15,465 public servers that makes security tooling a category of its own; and Windows desktop control arriving through the accessibility tree with an on-demand CLI. We publish a roundup like this every week.</p>
+
+<div class="meta" style="border:0;margin-top:32px">© 2026 HermesBee · <a href="https://hermesbee.com/">Home</a> · <a href="https://hermesbee.com/products/">Products</a> · <a href="https://github.com/dawn-jg">GitHub</a> · <a href="https://hermesbee.com/zh/blog/weekly-mcp-roundup-2026-10-11">中文版</a></div>
+</body>
+</html>
