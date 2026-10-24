@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 年 MCP 生态：15 万个服务器之后，API 封装这条产品路正在关闭 | HermesBee</title>
+<meta name="description" content="2026 年 MCP 生态观察：15.19 万个活跃 server、单日 25 个厂商官方 server 上架，纯 API 封装正在被厂商自己吃掉。三条护城河与一份上线前自检清单。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hermesbee.com/zh/blog/mcp-ecosystem-2026-vendor-servers">
+<style>
+body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.85;color:#1a1a2e;background:#f8fafc}
+a{color:#6366f1}h1{font-size:1.7rem;line-height:1.4}h2{margin-top:36px;font-size:1.3rem}
+.meta{color:#64748b;font-size:.9rem;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:24px}
+code{background:#eef2ff;padding:2px 6px;border-radius:4px;font-size:.9em}
+table{border-collapse:collapse;width:100%;margin:16px 0}th,td{border:1px solid #e2e8f0;padding:8px 12px;text-align:left;font-size:.95rem}
+th{background:#eef2ff}.back{color:#64748b;text-decoration:none;font-size:.9rem}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "2026 年 MCP 生态：15 万个服务器之后，API 封装这条产品路正在关闭",
+  "datePublished": "2026-10-25",
+  "author": {"@type": "Organization", "name": "HermesBee Team"},
+  "publisher": {"@type": "Organization", "name": "HermesBee", "url": "https://hermesbee.com"}
+}
+</script>
+<link rel="alternate" hreflang="en" href="https://hermesbee.com/blog/mcp-ecosystem-2026-vendor-servers">
+<link rel="alternate" hreflang="zh" href="https://hermesbee.com/zh/blog/mcp-ecosystem-2026-vendor-servers">
+<link rel="alternate" hreflang="x-default" href="https://hermesbee.com/blog/mcp-ecosystem-2026-vendor-servers">
+</head>
+<body>
+<a class="back" href="https://hermesbee.com/zh/">← HermesBee 首页</a>
+<h1>2026 年 MCP 生态：15 万个服务器之后，API 封装这条产品路正在关闭</h1>
+<div class="meta">作者 <strong>HermesBee Team</strong> · 开发者工具 · 2026年10月25日 · 6 分钟阅读</div>
+
+<p>过去两个月，MCP 的讨论焦点从"协议怎么用"整体搬到了"供给怎么排"。这一周的拐点尤其清楚：厂商自己带着官方 server 下场了，而且是成批下场的。对做工具的人来说，这不是生态新闻，是定价权在转移。</p>
+
+<h2>先看数字</h2>
+<p>五家公开注册表（Official Registry、Glama、Smithery、mcp.so、PulseMCP）聚合后，到 2026 年 10 月 24 日共有 <strong>151,907 个活跃 MCP server</strong>，来自 92,661 个组织；<strong>30 天新增 22,734 个</strong>，约合每月 +17.6%。官方注册表单看是 47,267 个活跃 server、166,511 条版本记录。</p>
+<p>但真正该改变产品判断的是另一个数字：<strong>约 66% 的活跃 server 直接对外暴露 remote 端点</strong>，且几乎全是 Streamable HTTP。也就是说，目录里三分之二的东西不是"你装在本地的工具"，而是"别人的 API 套了一扇统一尺寸的门"。</p>
+
+<h2>这一周：单批 25 个厂商官方 server</h2>
+<p>10 月 23 日，一个 MCP 市场一次性上架了 <strong>25 个由厂商自己托管的官方 server</strong>：Google（Maps Grounding Lite、BigQuery）、PayPal、Square、Neon、Prisma、ClickHouse、Perplexity、Jina AI、Canva、Miro、Box、Intercom、PagerDuty、Webflow、Fireflies.ai、Make、Pulumi、Netlify、ClickUp、ElevenLabs 等。其中 Jina AI 一个 server 就给 12 个工具：网页转 Markdown、截图、PDF、搜索、rerank。</p>
+<p>这份清单的共同点只有一个，但它决定了很多事：<strong>每一家都拥有自己正在暴露的那个 API。</strong> 所以如果你的产品是"某家公开 API，但做成 MCP 形状"，你现在要和那家公司正面竞争——它有数据、有 SLA、有认证流程、边际成本为零；你有一层封装。</p>
+
+<h2>三条还能活的护城河</h2>
+<p>不是所有 server 都会在厂商入场后死掉。真正留下来的只有三类，也是我们判断还值得投入的三类：</p>
+<ul>
+<li><strong>手里有运行时。</strong> 厂商能发布 schema，但发不出一个能过掉反爬墙的真实浏览器会话、一套能操作遗留 Windows 程序的桌面自动化、或者一个能离线跑的本地模型。运行时侧的 server 不是封装——难的不是 API，是环境。</li>
+<li><strong>手里有别人没有的数据。</strong> 历史、跨源对齐、派生指标。"查一次 USPTO"是封装；"某公司近九年在三个专利局的申请速度变化"是产品。</li>
+<li><strong>手里有治理层。</strong> 发现、diff、拦截、成本核算。这是三者里最新、最不拥挤的一格。</li>
+</ul>
+
+<h2>治理层正在变成新的产品面</h2>
+<p>供给到 15 万个之后，问题从"有没有这个 server"变成<strong>"这一次工具调用该不该信"</strong>。最近两周出现的四样东西都在回答这个问题，而且没有一个是封装：</p>
+<ul>
+<li><strong>MCP Census</strong>：对 48,797 个 server 的实时变更流——看今天动了什么，而不是上季度有什么。</li>
+<li><strong>rugsnare</strong>：diff 了官方 MCP server 的 66 组 release，发现 <strong>140 处静默变更</strong>。工具描述和参数名会在版本之间悄悄改变，这已经是供应链问题，不是文档问题。</li>
+<li><strong>jev-judge-mcp</strong>：在 agent 动手之前校验动作本身，而不是事后清理。</li>
+<li><strong>1Password for Agents</strong>（10 月 22 日）：agent 在登录页出示密钥→用户在自己设备上批准→密码管理器代填，agent 全程看不到密码。这是 Agent Auth 先以商业产品落地，规范跟进在后。</li>
+</ul>
+<p>协议路线图也是同一个方向：Progressive Discovery（渐进发现）、Agent Auth（Agent 授权）、server 主动事件。这三件事都在削弱"再多一个 server"的价值，抬高"决定用哪个 server、用哪份凭据、在什么限额下"的价值。</p>
+
+<h2>饱和度地图：别数总数，看头部</h2>
+<p>机会不在数量多的地方，也不在数量少的地方，而在<strong>头部很弱</strong>的地方。23 个 server 但头部只有 59 星的品类，不是一个市场，是一个空位。以下为 2026 年 10 月公开 topic 计数：</p>
+<table>
+<tr><th>品类</th><th>公开 server 数</th><th>判读</th></tr>
+<tr><td>SEO</td><td>866</td><td>饱和，头部约 2.48 万星</td></tr>
+<tr><td>通用抓取</td><td>164</td><td>饱和，crawl4ai 约 8.6 万星</td></tr>
+<tr><td>表格 / Excel</td><td>141</td><td>已被成熟产品占死</td></tr>
+<tr><td>B2B 数据</td><td>108</td><td>中等，头部很弱</td></tr>
+<tr><td>发票</td><td>59</td><td>按区域碎片化，没有跨区域通用件</td></tr>
+<tr><td>域名 / WHOIS</td><td>39</td><td>没有一个带历史数据</td></tr>
+<tr><td>专利</td><td>23</td><td>头部仅 59 星，实际是空的</td></tr>
+<tr><td>销售线索</td><td>2</td><td>还没有市场</td></tr>
+</table>
+<p>顺带一个和国内相关的判断：中国大平台的官方 MCP 缺口仍然存在，这意味着"替国内平台做封装"眼下还有窗口——但窗口会随平台官方化一起关闭，所以这条路适合赚现金流，不适合建护城河。更早的缺口清单见 <a href="https://hermesbee.com/zh/blog/weekly-mcp-roundup-2026-10-11">10 月 11 日的 MCP 生态周报</a>。</p>
+
+<h2>上线前自检清单</h2>
+<ul>
+<li><strong>它是运行时还是 HTTP？</strong> 如果整个产品就是一次 HTTP 调用，默认厂商会自己做，并且把价格打到零。</li>
+<li><strong>remote 还是本地？</strong> remote 意味着数据出门，而且对方可以随时改工具名、改参数，不通知你。</li>
+<li><strong>锁版本 + diff 描述。</strong> 66 组 release 里 140 处静默变更是最硬的证据：把工具描述当不可信输入。</li>
+<li><strong>数工具数量，别数功能。</strong> 200 个工具的 server 会撑爆上下文并明显降低工具选择准确率；我们自己常用的 server 都在 12–20 个工具之间。</li>
+<li><strong>先看许可证再动手。</strong> 有些优秀的自托管工具用了禁止再分发的许可证——自用没问题，做产品是致命的。</li>
+<li><strong>看 fork/star 比。</strong> 超过约 25% 就把星数当营销数据，不要当采用率。</li>
+</ul>
+
+<h2>我们怎么调整自己的产品线</h2>
+<p>这套标准我们也拿自己的目录过了一遍，结果不算好看：凡是"公开 API + 更漂亮外壳"的 server，都在倒计时里。我们继续投入的是握着运行时或握着数据的那几个——能过反爬墙的本地浏览器 <a href="https://hermesbee.com/zh/products/stealth-browser-mcp">Stealth Browser MCP</a>、带引擎回退链条的抓取器 <a href="https://hermesbee.com/zh/products/unified-scraper-mcp">Unified Scraper MCP</a>、不需要写选择器的自然语言提取 <a href="https://hermesbee.com/zh/products/llm-scraper-mcp">LLM Scraper MCP</a>，以及带历史数据的 <a href="https://hermesbee.com/zh/products/patentsearch">PatentSearch</a>。</p>
+<p>治理层的防守手册——最小权限、锁版本、把工具输出当敌意内容处理——写在 <a href="https://hermesbee.com/zh/blog/mcp-server-security-guide">MCP 服务器安全指南</a>里；运行时侧的选择方法，见 <a href="https://hermesbee.com/zh/blog/mcp-web-scraping-guide-2026">MCP 网页抓取指南</a>。</p>
+
+<h2>结论</h2>
+<p>2026 年的 MCP 生态很大、增长很快，而且顶层集中得比多数人预期更快。官方 server 不会杀死协议，它杀死的是协议内部的封装层。这一周该做的动作很小也很不性感：把配置里每个 server 列出来，标上<em>封装 / 运行时 / 数据</em>三类，删掉那些厂商已有官方版的封装，剩下的全部锁版本。</p>
+
+<div class="meta" style="border:0;margin-top:32px">© 2026 HermesBee · <a href="https://hermesbee.com/zh/">首页</a> · <a href="https://github.com/dawn-jg">GitHub</a></div>
+</body>
+</html>

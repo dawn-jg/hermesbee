@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The MCP Ecosystem in 2026: 151,907 Servers and the End of the API Wrapper | HermesBee</title>
+<meta name="description" content="The MCP ecosystem in 2026: 151,907 active servers, 25 vendor-hosted servers in one day, and why thin API wrappers are losing. Where the moat actually is now.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hermesbee.com/blog/mcp-ecosystem-2026-vendor-servers">
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.75;color:#1a1a2e;background:#f8fafc}
+a{color:#6366f1}h1{font-size:1.9rem;line-height:1.3}h2{margin-top:36px;font-size:1.3rem}
+.meta{color:#64748b;font-size:.9rem;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:24px}
+code{background:#eef2ff;padding:2px 6px;border-radius:4px;font-size:.9em}
+table{border-collapse:collapse;width:100%;margin:16px 0}th,td{border:1px solid #e2e8f0;padding:8px 12px;text-align:left;font-size:.95rem}
+th{background:#eef2ff}.back{color:#64748b;text-decoration:none;font-size:.9rem}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "The MCP Ecosystem in 2026: 151,907 Servers and the End of the API Wrapper",
+  "datePublished": "2026-10-25",
+  "author": {"@type": "Organization", "name": "HermesBee Team"},
+  "publisher": {"@type": "Organization", "name": "HermesBee", "url": "https://hermesbee.com"}
+}
+</script>
+<link rel="alternate" hreflang="en" href="https://hermesbee.com/blog/mcp-ecosystem-2026-vendor-servers">
+<link rel="alternate" hreflang="zh" href="https://hermesbee.com/zh/blog/mcp-ecosystem-2026-vendor-servers">
+<link rel="alternate" hreflang="x-default" href="https://hermesbee.com/blog/mcp-ecosystem-2026-vendor-servers">
+</head>
+<body>
+<a class="back" href="https://hermesbee.com/">← HermesBee Home</a>
+<h1>The MCP Ecosystem in 2026: 151,907 Servers and the End of the API Wrapper</h1>
+<div class="meta">By <strong>HermesBee Team</strong> · Developer Tools · 2026-10-25 · 6 min read</div>
+
+<p>Two years after the protocol shipped, the MCP ecosystem is no longer a niche. It is a catalog with more entries than most app stores, and in the last week the shape of that catalog changed in a way that matters to anyone who sells a server: <strong>the vendors arrived, and they arrived all at once.</strong></p>
+
+<h2>The numbers first</h2>
+<p>Aggregated across the five public registries (Official Registry, Glama, Smithery, mcp.so, PulseMCP), the ecosystem stood at <strong>151,907 active MCP servers</strong> as of October 24, 2026 — up <strong>22,734 in thirty days</strong>, roughly +17.6% per month, from 92,661 organisations. The official registry alone lists 47,267 active server names and 166,511 version records.</p>
+<p>The number that should actually change your product thinking is a different one: <strong>about 66% of active servers expose a remote endpoint</strong>, and almost all of those use Streamable HTTP. Two thirds of the catalog is not a local tool you install. It is somebody's API behind a standard-shaped door.</p>
+
+<h2>This week: 25 vendor servers in a single push</h2>
+<p>On October 23, one MCP marketplace published a batch of <strong>25 vendor-hosted official servers</strong> in one listing: Google (Maps Grounding Lite, BigQuery), PayPal, Square, Neon, Prisma, ClickHouse, Perplexity, Jina AI, Canva, Miro, Box, Intercom, PagerDuty, Webflow, Fireflies.ai, Make, Pulumi, Netlify, ClickUp and ElevenLabs, among others. Jina AI's server alone exposes twelve tools: URL to Markdown, screenshot, PDF, search, rerank.</p>
+<p>Read that list again and notice what it describes. Every one of those companies owns the API it is exposing. Which means: <strong>if your product is "this company's public API, but MCP-shaped", your competitor is now the company.</strong> They have the data, the uptime story, the auth flow and zero marginal cost. You have a wrapper.</p>
+
+<h2>Three moats that survive vendor entry</h2>
+<p>Not every server dies when its vendor shows up. Three categories keep working, and they are the only three we would still build in:</p>
+<ul>
+<li><strong>Own a runtime.</strong> A vendor can publish a schema; they cannot ship the browser session that gets past a bot wall, the desktop automation that drives a legacy Windows app, or the local model that runs offline. Runtime-side servers are not wrappers — the hard part is not the API, it is the environment.</li>
+<li><strong>Own data nobody else has.</strong> History, cross-source reconciliation, derived metrics. "Query USPTO" is a wrapper; "the last nine years of a company's filing velocity, normalised across three offices" is a product.</li>
+<li><strong>Own the governance layer.</strong> Discovery, diffing, gating, cost accounting. This is the newest and least crowded of the three — see the next section.</li>
+</ul>
+
+<h2>Governance is the new product surface</h2>
+<p>At 150,000 servers, the hard question stops being "is there a server for this?" and becomes <strong>"should this specific tool call be trusted?"</strong> Four things shipped in the last two weeks that all answer that question, and none of them is a wrapper:</p>
+<ul>
+<li><strong>MCP Census</strong> — a live change stream over 48,797 servers, so you can see what moved today rather than what existed last quarter.</li>
+<li><strong>rugsnare</strong> — diffed 66 releases of the official MCP servers and found <strong>140 silent changes</strong>. Tool descriptions and parameter names shift under you between versions. That is a supply-chain problem, not a documentation problem.</li>
+<li><strong>jev-judge-mcp</strong> — a gate that validates an action before the agent takes it, rather than cleaning up afterwards.</li>
+<li><strong>1Password for Agents</strong> (October 22) — the agent presents a key at a login page, the user approves on their own device, the password manager fills the form, and the agent never sees the password. That is Agent Auth, shipped commercially before it shipped in the spec.</li>
+</ul>
+<p>The protocol roadmap points the same way: Progressive Discovery, Agent Auth, and server-initiated events. All three reduce the value of "one more server" and raise the value of "a layer that decides which server, with which credential, under which limit".</p>
+
+<h2>The saturation map</h2>
+<p>Star counts are a bad proxy for opportunity. What matters is the size of the <em>head</em> of a niche — a category with 23 servers whose leader has 59 stars is not a market, it is an opening. Numbers from public topic counts, October 2026:</p>
+<table>
+<tr><th>MCP niche</th><th>Public servers</th><th>Read</th></tr>
+<tr><td>SEO</td><td>866</td><td>Saturated; leader at ~24.8k★</td></tr>
+<tr><td>Scraping</td><td>164</td><td>Saturated; crawl4ai at ~86k★</td></tr>
+<tr><td>Spreadsheets</td><td>141</td><td>Occupied, mature leader</td></tr>
+<tr><td>B2B data</td><td>108</td><td>Mid; the head is weak</td></tr>
+<tr><td>Invoicing</td><td>59</td><td>Fragmented by region, no cross-border product</td></tr>
+<tr><td>Domain / WHOIS</td><td>39</td><td>No server carries history</td></tr>
+<tr><td>Patents</td><td>23</td><td>Leader at 59★ — effectively empty</td></tr>
+<tr><td>Sales leads</td><td>2</td><td>No market yet</td></tr>
+</table>
+
+<h2>A checklist before you install another server</h2>
+<ul>
+<li><strong>Runtime or HTTP?</strong> If the whole product is an HTTP call, assume the vendor will publish it themselves and price you out.</li>
+<li><strong>Remote or local?</strong> Remote means your data leaves, and the vendor can rename tools without telling you.</li>
+<li><strong>Pin the version, and diff descriptions.</strong> 140 silent changes across 66 releases is the empirical case for treating tool descriptions as untrusted input.</li>
+<li><strong>Count tools, not features.</strong> A 200-tool server floods the context window and degrades tool selection; useful servers in our own stack sit between 12 and 20.</li>
+<li><strong>Check the licence before you build on it.</strong> Some excellent self-hosted tools ship under licences that forbid redistribution — fine for internal use, fatal for a product.</li>
+<li><strong>Check fork-to-star ratio.</strong> Above roughly 25% fork ratio, treat the numbers as marketing, not adoption.</li>
+</ul>
+
+<h2>What we changed in our own line</h2>
+<p>We applied that test to our own catalog this week, and it is not flattering: any server that is a public API with a nicer skin is on a countdown. The ones we keep investing in are the ones holding a runtime or holding data — a local browser that defeats anti-bot walls (<a href="https://hermesbee.com/products/stealth-browser-mcp">Stealth Browser MCP</a>), an engine-fallback scraper (<a href="https://hermesbee.com/products/unified-scraper-mcp">Unified Scraper MCP</a>), natural-language extraction with no selectors (<a href="https://hermesbee.com/products/llm-scraper-mcp">LLM Scraper MCP</a>), and patent data with history (<a href="https://hermesbee.com/products/patentsearch">PatentSearch</a>).</p>
+<p>If you want the defensive playbook for the governance layer — least privilege, pinned versions, treating tool output as hostile — it is in our <a href="https://hermesbee.com/blog/mcp-server-security-guide-2026">MCP server security guide</a>. For the runtime side, the scraping-server comparison in <a href="https://hermesbee.com/blog/best-mcp-servers-for-web-scraping-2026">Best MCP Servers for Web Scraping</a> still holds.</p>
+
+<h2>Bottom line</h2>
+<p>The MCP ecosystem in 2026 is large, fast-growing, and consolidating at the top faster than most builders expected. Vendor servers do not kill the protocol; they kill the wrapper tier inside it. This week's action is small and unglamorous: list every server in your config, mark each one <em>wrapper</em>, <em>runtime</em> or <em>data</em>, drop the wrappers whose vendor has an official server, and put a version pin on everything that survives.</p>
+
+<div class="meta" style="border:0;margin-top:32px">© 2026 HermesBee · <a href="https://hermesbee.com/">Home</a> · <a href="https://github.com/dawn-jg">GitHub</a></div>
+</body>
+</html>
