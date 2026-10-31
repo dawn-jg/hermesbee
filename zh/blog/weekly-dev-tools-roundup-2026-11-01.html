@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>本周 AI Agent 工具 5 选：授权、交还与成本账本（11 月 1 日） | HermesBee</title>
+<meta name="description" content="本周（10/25–11/1）值得接入的五个 AI Agent 工具：dsh-superagent 的授权模型、Mika 的后台屏与交还协议、SpaceO 独立屏、Coding Wrapped 成本报告、unslop 界面质检，以及抓取型 Agent 怎么落地。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hermesbee.com/zh/blog/weekly-dev-tools-roundup-2026-11-01">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "本周 AI Agent 工具 5 选：授权、交还与成本账本",
+  "datePublished": "2026-11-01",
+  "author": {"@type": "Organization", "name": "HermesBee Team"},
+  "publisher": {"@type": "Organization", "name": "HermesBee", "url": "https://hermesbee.com"}
+}
+</script>
+<style>
+body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.75;color:#1a1a2e;background:#f8fafc}
+a{color:#6366f1}h1{font-size:1.9rem;line-height:1.3}h2{margin-top:36px;font-size:1.3rem}
+.meta{color:#64748b;font-size:.9rem;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:24px}
+code{background:#eef2ff;padding:2px 6px;border-radius:4px;font-size:.9em}
+table{border-collapse:collapse;width:100%;margin:16px 0}th,td{border:1px solid #e2e8f0;padding:8px 12px;text-align:left;font-size:.9rem}
+th{background:#eef2ff}.back{color:#64748b;text-decoration:none;font-size:.9rem}
+</style>
+<link rel="alternate" hreflang="en" href="https://hermesbee.com/blog/weekly-dev-tools-roundup-2026-11-01">
+<link rel="alternate" hreflang="zh" href="https://hermesbee.com/zh/blog/weekly-dev-tools-roundup-2026-11-01">
+<link rel="alternate" hreflang="x-default" href="https://hermesbee.com/blog/weekly-dev-tools-roundup-2026-11-01">
+</head>
+<body>
+<a class="back" href="https://hermesbee.com/">← HermesBee 首页</a>
+<h1>本周 AI Agent 工具 5 选：授权、交还与成本账本</h1>
+<div class="meta">By <strong>HermesBee Team</strong> · Developer Tools · 2026-11-01 · 6 分钟</div>
+
+<p>过去两年，看一个 Agent 工具只问一句"它能不能做到"。这个问题基本已经被回答完了。这周真正有意思的五个项目，回答的是另一个问题：<strong>既然它能做，那"该不该做"由谁定、做完了谁记账？</strong></p>
+
+<p>时间窗口是 10 月 25 日到 11 月 1 日。五个项目里有四个在管"控制"而不是加"能力"——这个方向值得做 Agent 工具的人记一下。</p>
+
+<h2>先看这周的量级</h2>
+<p>GitHub 在这一周新建了 <strong>202 万个仓库</strong>，其中 2.4 万个已经在涨星。MCP 相关新仓约 <strong>3,617 个</strong>；但近一个月内、星数超过 50 的 MCP 仓只有 <strong>201 个</strong>，约 5.6%。结论很直接：发一个 MCP 服务器已经零成本，让人愿意装一个才是真门槛。</p>
+
+<h2>1. dsh-superagent — 把授权写进工单</h2>
+<p>DeepSeek 官方放出的研究原型（两天不到 1,852 星），价值不在它能干活，在它的流程：<code>Source → Trigger → Eval → Ticket → Assignment → Report</code>。一条 GitHub issue 或飞书群消息进来，先判断是不是真请求，再分出四种结论——<strong>接、停、忽略、不可用</strong>，只有"接"才生成工单，工单里带明确的 <strong>Mandate</strong>：能写哪些路径、能跑哪些命令、预算多少。活在自己的 worktree 里干，最后回帖或提 PR。</p>
+<p>三个设计即使你不安装也值得抄：</p>
+<ul>
+<li><strong>机器人/CI 的消息只能生成"候选"，永远不能构成显式请求。</strong>一条硬规则，堵掉一整类"提示注入当作授权"的漏洞。</li>
+<li><strong>默认是"只观察"模式。</strong>它记录自己本来会做什么但不执行，让你先给它打分，再决定要不要放开手。</li>
+<li><strong>隔离是你的事，不是它的事。</strong>worker 预设是 <code>danger-full-access</code>、以你的系统用户身份运行——文档里明说要用专用账号。</li>
+</ul>
+<p>门槛不低：Node 22.19+、pnpm、tmux、gh 2.48+、DSH 0.2.1-rc.3，面板跑在 3082 端口的独立 profile。重，但架构本身就是交付物。</p>
+
+<h2>2. Mika — 后台屏 + 交还协议</h2>
+<p>Mika（约 2,600 星）是安卓端 Agent，能看屏、点按、输入真实 App。它的差异点不是"能点"，是<strong>不占你的屏</strong>：在 Android 14 上跑在后台 display，主屏照常用；读不到控件名的自绘界面用随包 OCR 兜底；对电脑开放 CLI 和 MCP 双入口（USB 走 <code>adb forward 8765</code> 加令牌），桌面 Agent 可以直接驱动手机。</p>
+<p>最该抄的是<strong>交还</strong>：碰到只有人能做的一步——登录、验证码、付款——它不报错也不瞎猜，而是把 App 挪回主屏、通知你、等你处理完，再重新核实状态继续。这是产品级协议，不是一个功能点。前提：还是 Beta；操作第三方 App 可能违反对方条款；重启后 USB 令牌会换。</p>
+
+<h2>3. SpaceO — "独立屏"的第二票</h2>
+<p>同一天 PH 上的 SpaceO 卖点只有一句："给 AI Agent 在 Mac 上一块自己的屏。"没有新能力，只是从操作系统另一端说出和 Mika 一样的判断。一周内两个互不相关的团队都卖这个，说明它是需求不是细节——做桌面 Agent 产品，空间要一开始留出来。</p>
+
+<h2>4. Coding Wrapped — 把花费变成能读的报告</h2>
+<p>也在那张榜上：把你用 Claude Code / Codex 的用量做成一份"年度（周度）报告"——最贵的一次对话、最贵的项目、本可以省下多少。需求不是因为好奇。这周 r/SaaS 有人贴：一个 Agent 卡进死循环，在没人注意的时候烧掉了客户 <strong>4,700 美元</strong>预算。实时面板解决"现在多少"，报告解决"我到底干了什么"。两种形态都要，报告更容易先做出来。</p>
+
+<h2>5. unslop — 上线前的品味闸门</h2>
+<p>unslop（约 3,200 星）是个 Skill 而不是应用：专门找并修掉"AI 味"界面——紫渐变、发光、emoji 当标签、间距不齐——按设计师的检查表逐屏返工。它属于同一个模式，只是作用在输出质量上：人看之前先过一道确定性检查，人只负责判断。把评审标准写成 Skill，正在比把能力写成 Skill 更值钱。</p>
+
+<h2>五个项目其实只有三个旋钮</h2>
+<p>放在一起看，形状很清楚——每个都在实现三个旋钮里的一个：</p>
+<ol>
+<li><strong>范围</strong>：开工前声明能碰哪些资源、能跑哪些命令、预算是多少（dsh-superagent 的 Mandate）。</li>
+<li><strong>交还</strong>：约定好"必须停下、把控制权交回人"的那一刻怎么发生（Mika 的复核实环）。</li>
+<li><strong>账本</strong>：事后三十秒能读完的记录（Coding Wrapped，以及我们在<a href="https://hermesbee.com/zh/blog/mcp-ecosystem-2026-vendor-servers">MCP 生态那篇</a>里说的可观测层）。</li>
+</ol>
+<p>这三个都不需要更强的模型，加在现有产品上都很便宜，而且恰好是客户看完 demo 之后真正会问的东西。</p>
+
+<h2>抓取型 Agent 怎么落地</h2>
+<p>抓取是最需要这三道控制的地方——它带着你的 IP、你的 cookie 和你的限流去碰整个公网。顺序应该是：先写范围（允许哪些域名、每分钟多少请求、能不能登录、结果写到哪），再定交还（验证码和登录墙是停止条件，不是拿来硬撞的；<a href="https://hermesbee.com/zh/products/cf-bypass-browser-mcp">CF Bypass Browser MCP</a> 的意义是让墙不存在，而不是把异常当正常），最后记账（抓了多少页、按原因分类的失败数、每条记录的成本），这样"跑飞"当天就能看见。</p>
+<p>我们自己的建议还是老一套：浏览器的活交给本地运行时（规模化内容用 <a href="https://hermesbee.com/zh/products/unified-scraper-mcp">Unified Scraper MCP</a>，schema 比选择器好描述时用 <a href="https://hermesbee.com/zh/products/llm-scraper-mcp">LLM Scraper MCP</a>），范围文件跟着提示词一起进版本库。完整对比在<a href="https://hermesbee.com/zh/blog/mcp-web-scraping-guide-2026">这篇指南</a>，上周的选品在<a href="https://hermesbee.com/zh/blog/weekly-dev-tools-roundup-2026-10-18">这里</a>。</p>
+
+<h2>一句话结论</h2>
+<p>这周的市场从"它能调用什么"挪到了"它被允许调用什么"。要装任何新工具之前先问三句：<strong>范围能不能写在文件里、控制权能不能干净地交还、事后能不能看到它做了什么？</strong>三个都答得上，值得进你的技术栈；一个都答不上，那只是个 demo。</p>
+
+<div class="meta" style="border:0;margin-top:32px">© 2026 HermesBee · <a href="https://hermesbee.com/">首页</a> · <a href="https://github.com/dawn-jg">GitHub</a></div>
+</body>
+</html>

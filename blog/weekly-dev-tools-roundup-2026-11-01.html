@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly AI Agent Tools Roundup: Authorization, Handoff and Cost Control | HermesBee</title>
+<meta name="description" content="Weekly AI agent tools roundup (Nov 1, 2026): dsh-superagent's mandate model, Mika's background screen and handoff protocol, SpaceO, Coding Wrapped and unslop.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hermesbee.com/blog/weekly-dev-tools-roundup-2026-11-01">
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.75;color:#1a1a2e;background:#f8fafc}
+a{color:#6366f1}h1{font-size:1.9rem;line-height:1.3}h2{margin-top:36px;font-size:1.3rem}
+.meta{color:#64748b;font-size:.9rem;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:24px}
+code{background:#eef2ff;padding:2px 6px;border-radius:4px;font-size:.9em}
+table{border-collapse:collapse;width:100%;margin:16px 0}th,td{border:1px solid #e2e8f0;padding:8px 12px;text-align:left;font-size:.95rem}
+th{background:#eef2ff}.back{color:#64748b;text-decoration:none;font-size:.9rem}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Weekly AI Agent Tools Roundup: Authorization, Handoff and Cost Control",
+  "datePublished": "2026-11-01",
+  "author": {"@type": "Organization", "name": "HermesBee Team"},
+  "publisher": {"@type": "Organization", "name": "HermesBee", "url": "https://hermesbee.com"}
+}
+</script>
+<link rel="alternate" hreflang="en" href="https://hermesbee.com/blog/weekly-dev-tools-roundup-2026-11-01">
+<link rel="alternate" hreflang="zh" href="https://hermesbee.com/zh/blog/weekly-dev-tools-roundup-2026-11-01">
+<link rel="alternate" hreflang="x-default" href="https://hermesbee.com/blog/weekly-dev-tools-roundup-2026-11-01">
+</head>
+<body>
+<a class="back" href="https://hermesbee.com/">← HermesBee Home</a>
+<h1>Weekly AI Agent Tools Roundup: Authorization, Handoff and Cost Control</h1>
+<div class="meta">By <strong>HermesBee Team</strong> · Developer Tools · 2026-11-01 · 6 min read</div>
+
+<p>For two years the question about agent tools was "can it do the thing?" That question is basically answered. This week the interesting repos all answered a different one: <strong>once the agent can do the thing, who decides whether it should, and who pays for it?</strong></p>
+
+<p>Five projects from October 25 – November 1 stood out, and four of them are about control rather than capability. That shift matters if you build or sell agent tooling.</p>
+
+<h2>What the week actually looked like</h2>
+<p>GitHub created <strong>2,014,075 new repositories in the seven days to November 1</strong>, of which 23,960 were already gaining stars. Roughly <strong>3,617 of them were MCP-related</strong> — and only <strong>201 MCP repos from the last month have more than 50 stars</strong>, about 5.6%. Publishing an MCP server is now free; getting anyone to install one is not. Meanwhile Product Hunt's October 31 board was dominated by agents that need their own space to work, not more tools to call.</p>
+
+<h2>1. dsh-superagent-prototype — the mandate model</h2>
+<p>DeepSeek's official research prototype (1,852 stars in under 48 hours) is the most useful thing published this week, and not because of what it can do. It is a pipeline: <code>Source → Trigger → Eval → Ticket → Assignment → Report</code>. A GitHub issue or a Feishu group message arrives, a trigger decides whether it is a real request, an <em>Eval</em> step classifies it into one of four outcomes — <strong>accept, stop, ignore, unavailable</strong> — and only an accepted request becomes a ticket with an explicit <strong>Mandate</strong>: which paths, which commands, what budget. The work then runs in its own git worktree and reports back as a comment or PR.</p>
+<p>Three design decisions are worth copying even if you never install it:</p>
+<ul>
+<li><strong>Messages from bots and CI can only produce candidates, never explicit requests.</strong> A one-line rule that kills a whole class of prompt-injection-as-authorization bugs.</li>
+<li><strong>Observe mode is the default.</strong> The system records what it <em>would</em> have done and says nothing, so you can grade its judgment before granting it hands.</li>
+<li><strong>The isolation is your problem, not theirs.</strong> The worker preset is <code>danger-full-access</code> running as your OS user — the docs say plainly that you must use a dedicated OS account.</li>
+</ul>
+<p>It needs Node 22.19+, pnpm, tmux, gh 2.48+ and DSH 0.2.1-rc.3, and runs its panel on port 3082 under a separate profile. Heavy, but the architecture is the deliverable.</p>
+
+<h2>2. Mika — the handoff protocol</h2>
+<p>Mika (~2,600 stars) is an Android agent that reads and taps real apps, and its differentiator is not the tapping. On Android 14 it works on a <strong>background display</strong>: the agent opens apps, reads the UI and types without taking over the screen you are using. It falls back to bundled OCR when accessibility labels are missing, and exposes both a CLI and an MCP endpoint over USB (<code>adb forward 8765</code> plus a bearer token) so a desktop agent can drive the phone.</p>
+<p>The part worth stealing is the <strong>handoff</strong>: when the agent hits something only a human may do — login, an OTP, a payment — it does not fail and it does not guess. It moves the app to the main screen, notifies you, waits, and re-verifies state after you hand it back. That is a product-level protocol, not a feature. Caveats: it is beta, it drives third-party apps (their terms may forbid this), and the USB token rotates on reboot.</p>
+
+<h2>3. SpaceO — a second vote for the private screen</h2>
+<p>On Product Hunt's October 31 board, SpaceO shipped with a single line: give AI agents their own screen on your Mac. No new capability — the same insight as Mika, from the other side of the OS boundary. When two unrelated teams sell "the agent should not share my display" in the same week, it is a requirement, not a detail. If you build any desktop agent product, budget for a separate workspace surface early; bolting it on later means rewriting the interaction model.</p>
+
+<h2>4. Coding Wrapped — the cost ledger</h2>
+<p>Also on that board: <em>Coding Wrapped</em>, which turns your Claude Code and Codex usage into a report — most expensive session, most expensive project, how much you would have saved. The demand behind it is not curiosity. This week r/SaaS carried a post about an agent stuck in a loop that burned <strong>$4,700 of a client's budget</strong> before anyone noticed. Dashboards show the number now; the wrapped report is the one you actually read, and it is easier to ship.</p>
+
+<h2>5. unslop — the taste gate</h2>
+<p><em>unslop</em> (~3,200 stars) is a skill, not an app: it finds and removes "AI-flavoured" UI — purple gradients, glow effects, emoji labels, inconsistent spacing — and reworks screens against a designer's checklist. It matters here because it is the same pattern as the rest of this list applied to output quality: a deterministic gate that runs before a human looks, so the human only reviews judgment calls. Skills that encode review criteria are quietly becoming more valuable than skills that encode capability.</p>
+
+<h2>The common thread: three knobs</h2>
+<p>Read the five together and the shape is obvious. Every one of them is an implementation of one of three knobs:</p>
+<ol>
+<li><strong>Scope</strong> — declared before the work: which resources, which commands, what budget (dsh-superagent's Mandate).</li>
+<li><strong>Handoff</strong> — a defined path for the moments the agent must stop and return control (Mika's re-verification loop).</li>
+<li><strong>Ledger</strong> — an after-the-fact record you can read in thirty seconds (Coding Wrapped, and the observability work in <a href="https://hermesbee.com/blog/mcp-ecosystem-2026-vendor-servers">our MCP ecosystem piece</a>).</li>
+</ol>
+<p>None of the three requires a better model. All three are cheap to add to an existing product, and all three are what buyers ask about after the demo.</p>
+
+<h2>Applying it to scraping agents</h2>
+<p>Scraping is where these controls matter most, because a scraping agent touches the open internet with your IP, your cookies and your rate limits. Practically, that means writing the mandate first: allowed domains, requests per minute, whether it may log in, where results are written. Then the handoff: a captcha or a login wall is a stop condition, not something to brute-force through — the <a href="https://hermesbee.com/products/cf-bypass-browser-mcp">CF Bypass Browser MCP</a> exists to remove the wall, not to pretend the exception is normal. Then the ledger: pages fetched, failures by reason, cost per record, so a runaway loop is visible the same day.</p>
+<p>Our own recommendation is unchanged and boring: a local runtime for the browser work (<a href="https://hermesbee.com/products/unified-scraper-mcp">Unified Scraper MCP</a> for content at scale, <a href="https://hermesbee.com/products/llm-scraper-mcp">LLM Scraper MCP</a> when the schema is easier to describe than to select), and a scope file checked into the repo next to the prompt. The full comparison of scraping servers is in <a href="https://hermesbee.com/blog/best-mcp-servers-for-web-scraping-2026">this guide</a>; last week's picks are <a href="https://hermesbee.com/blog/weekly-dev-tools-roundup-2026-10-18">here</a>.</p>
+
+<h2>Bottom line</h2>
+<p>The agent tooling market moved this week from "what can it call" to "what is it allowed to call". If you are evaluating anything new, ask three questions before you install it: <strong>can I declare scope in a file, does it hand control back cleanly, and can I read what it did afterwards?</strong> A tool that answers all three is worth a slot in your stack. A tool that answers none is a demo.</p>
+
+<div class="meta" style="border:0;margin-top:32px">© 2026 HermesBee · <a href="https://hermesbee.com/">Home</a> · <a href="https://github.com/dawn-jg">GitHub</a></div>
+</body>
+</html>
