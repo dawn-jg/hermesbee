@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCP 生态与开发者工具周报：Agent 看板、技能棘轮与 3.1% 的破百星率（11 月 15 日） | HermesBee</title>
+<meta name="description" content="本周（11/8–11/15）实测五个开发者工具：kanzo 的 Agent 看板、darwin-skill 的技能改进棘轮、loopx 的控制面、失败的 browserr，以及 MCP 供给侧 3.1% 破百星率的真实含义。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hermesbee.com/zh/blog/weekly-dev-tools-roundup-2026-11-15">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "MCP 生态与开发者工具周报：Agent 看板、技能棘轮与 3.1% 的破百星率",
+  "datePublished": "2026-11-15",
+  "author": {"@type": "Organization", "name": "HermesBee Team"},
+  "publisher": {"@type": "Organization", "name": "HermesBee", "url": "https://hermesbee.com"}
+}
+</script>
+<style>
+body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.85;color:#1a1a2e;background:#f8fafc}
+a{color:#6366f1}h1{font-size:1.9rem;line-height:1.3}h2{margin-top:36px;font-size:1.3rem}
+.meta{color:#64748b;font-size:.9rem;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:24px}
+code{background:#eef2ff;padding:2px 6px;border-radius:4px;font-size:.9em}
+table{border-collapse:collapse;width:100%;margin:16px 0}th,td{border:1px solid #e2e8f0;padding:8px 12px;text-align:left;font-size:.9rem}
+th{background:#eef2ff}.back{color:#64748b;text-decoration:none;font-size:.9rem}
+</style>
+<link rel="alternate" hreflang="en" href="https://hermesbee.com/blog/weekly-dev-tools-roundup-2026-11-15">
+<link rel="alternate" hreflang="zh" href="https://hermesbee.com/zh/blog/weekly-dev-tools-roundup-2026-11-15">
+<link rel="alternate" hreflang="x-default" href="https://hermesbee.com/blog/weekly-dev-tools-roundup-2026-11-15">
+</head>
+<body>
+<a class="back" href="https://hermesbee.com/">← HermesBee 首页</a>
+<h1>MCP 生态与开发者工具周报：Agent 看板、技能棘轮与 3.1% 的破百星率</h1>
+<div class="meta">By <strong>HermesBee Team</strong> · Developer Tools · 2026-11-15 · 6 分钟</div>
+
+<p>下面这五个工具，全部先下载、校验哈希、在真实 Windows 机器上跑过才写。本周大多数「Agent 工具精选」榜是照着星数拼的，而星数里有相当一部分是刷的。</p>
+
+<h2>先看数字：发布是免费的，分发不是</h2>
+<p>11 月 8 日到 15 日这一周，GitHub 新增 <strong>3,868 个带 mcp 标签的仓库</strong>；近 30 天创建的 MCP 仓库里，<strong>只有 120 个过了 100 星——3.1%</strong>，连续第四周落在 2.7%–3.5% 这个区间。这个比例一个月没动过，含义很直接：写一个 server 是一个下午的事，让人装上它是一个市场的事。</p>
+<p>垂类计数同样坦白：</p>
+<table>
+<tr><th>垂类</th><th>仓库数</th><th>周变化</th></tr>
+<tr><td>scraper（抓取）</td><td>188</td><td>−3（罕见负增长）</td></tr>
+<tr><td>patent（专利）</td><td>24</td><td>0（三周零增长）</td></tr>
+<tr><td>domain（域名）</td><td>38</td><td>−1</td></tr>
+<tr><td>ecommerce（电商）</td><td>695</td><td>+47</td></tr>
+<tr><td>email（邮件）</td><td>716</td><td>+65</td></tr>
+</table>
+<p>两个读法。拥挤的赛道（邮件、电商、SEO 1,063）拥挤，是因为通用 server 太好写；抓取类负增长不是需求消失，而是大家不再自己写 server，改成直接调平台接口。<strong>如果你卖抓取工具，对手是一个 API key，不是又一个仓库。</strong></p>
+
+<h2>1. kanzo — Agent 从哪领活</h2>
+<p>1,191 星，AGPL-3.0，Rust，4.7 MB 单文件（Windows 包 2.6 MB）。浏览器里是一块看板，同一个 SQLite 文件上挂一个 stdio MCP server。实测：Windows 包 sha256 与官方 <code>.sha256</code> 一致，<code>init</code> 建出 <code>kanzo.db</code> 和 <code>config.toml</code>，<code>export --format markdown</code> 正常，MCP 握手返回 <code>serverInfo {kanzo, 0.4.2}</code>，<code>tools/list</code> 给出 <strong>10 个工具</strong>（<code>create_task</code> / <code>list_tasks</code> / <code>next_task</code> / <code>update_task</code> / <code>add_comment</code> / <code>link_repo</code> 等）。</p>
+<p>价值不在看板，而在于长跑型 Agent 终于有明确的「活从哪来」：提示词里点名，两个 Agent 判断不一致就散架；一行带状态字段的任务记录不会。AGPL-3.0 内部自用没问题，包成付费桌面产品就不行。</p>
+
+<h2>2. darwin-skill — 技能改进的棘轮</h2>
+<p>6,915 星，MIT，以 Agent Skill 形式安装（<code>npx skills add</code>）。它用 9 维 rubric 给一个技能打分，提出改进，跑测试，然后<strong>保留或回滚</strong>——只允许单向前进（ratchet），不允许来回漂移。它已被微软 SkillOpt 列入集成名单，这是本清单里「不是周末玩票」最强的旁证。</p>
+<p>要抄的是形状不是工具：rubric → 基线 → 测试 → 棘轮。多数团队正好相反——只增不评、没闸门、没回滚点。抄闸门，别抄自动改写循环：自己改自己指令、没人看 diff 是负债不是功能。它最后推送停在 9 月 18 日，当设计参考看。</p>
+
+<h2>3. loopx — 与 harness 无关的控制面</h2>
+<p>6,583 星，Apache-2.0。它自称「harness-neutral control plane」，明确支持 Codex、Claude Code、DeepSeek Harness，状态存在本地 SQLite 里，只有四类记录：<strong>goal、work、decision、result</strong>。这样一来，一个 7×24 常驻的 Agent 重启后还记得自己在干什么，人也能读到它当初为什么这么决定。</p>
+<p>多数人不必直接上它——团队级控制面的接入成本单机一辈子赚不回来。但那四张表值得原样抄：「Agent 静默六小时」的事故，多半不是进程崩了，而是某个决定没被记录。要持久化的是决定，不只是日志。</p>
+
+<h2>4. browserr — 又一次提醒：example.com 不算测试</h2>
+<p>32 星，Apache-2.0，基于 Servo 的无头引擎，卖点是「可审计的 Chromium 替代品」。在 Windows x64 上：引擎起得来，loopback 协议能 ping 通（<code>{'tabs':1,'active':0}</code>），<code>example.com</code> 加载成功，<code>eval_js</code> 返回带类型的值。</p>
+<p>然后是现实：<code>news.ycombinator.com</code> 和 <code>github.com</code> 各等 15–17 秒后落到 <code>client error (Connect)</code>，<code>zhihu.com/hot</code> 只渲出 35 个字符（SPA 没执行）。今天它抓不了真实站点。<strong>基准要拿自己的目标站点跑，别拿 hello world 页面</strong>——把 <code>example.com</code> 渲成 0.4 秒、真实目标渲成「永远」的工具，得分是 0。</p>
+
+<h2>5. money4band — 平台生死簿</h2>
+<p>472 星，Docker。它这周发的其实是本周最有用的一份文档：支持列表把 <strong>Gradient、Wipter、Grass、Peer2Profit、ProxyBase 全部标成 Archived</strong>。这不是工具评测，这是死亡登记，而且和我们自己的观测完全对上——一个容器绿了八小时却一个字节没传，另一个十九天零输出。</p>
+<p>跑挂机容器或做在线率看板的人都该记住：<strong>状态绿不等于有产出</strong>。容器 <code>running</code>、日志有新行，可以既活着又完全没用。要看传了多少字节、写了多少条记录，不是 <code>RestartCount</code>。</p>
+
+<h2>共同点：交付物是文件，不是功能</h2>
+<p>四个工具是同一个动作——交付的是一种<strong>文件格式</strong>：一块 SQLite 看板、四张状态表、一套 rubric 加基线、一个状态字段。功能已是日用品，Agent 产品里真正耐用的部分，是人和 Agent 都会读、都能对上的那份产物。这也是生死簿能上榜的原因：知道什么已经死了，比再做一个集成更值钱。</p>
+
+<h2>对抓取这件事意味着什么</h2>
+<p>抓取垂类这周实际在缩（188 仓，−3），而 MCP 总供给涨了近 4,000——需求没消失，只是转向「想要页面的人」。落地栈因此没变：本地浏览器运行时、放在提示词旁边的范围文件、一份记着取到多少页和失败原因的账本。<a href="https://hermesbee.com/zh/products/unified-scraper-mcp">Unified Scraper MCP</a> 负责规模化取内容，<a href="https://hermesbee.com/zh/products/llm-scraper-mcp">LLM Scraper MCP</a> 适合「描述 schema 比写选择器容易」的场景，<a href="https://hermesbee.com/zh/products/cf-bypass-browser-mcp">CF Bypass Browser MCP</a> 则用来去掉你有权访问页面上的那堵墙——让验证码继续当例外，而不是变成架构。</p>
+<p>抓取类 server 的横向对比在<a href="https://hermesbee.com/zh/blog/mcp-web-scraping-guide-2026">这篇指南</a>里；薄 API 封装为什么在退潮，看<a href="https://hermesbee.com/zh/blog/mcp-ecosystem-2026-vendor-servers">这篇生态分析</a>；上周的五个工具在<a href="https://hermesbee.com/zh/blog/weekly-dev-tools-roundup-2026-11-01">这里</a>。</p>
+
+<h2>结论</h2>
+<p>装任何工具前问三个问题：<strong>它留下什么文件、背后的服务死了它会怎样、有没有人拿真实目标测过。</strong> kanzo 三个都过，browserr 挂在第三个，money4band 的意义就是回答第二个。3.1% 不是少发 server 的理由，而是别在下周多加一个工具、把时间花到分发上的理由。</p>
+
+<div class="meta" style="border:0;margin-top:32px">© 2026 HermesBee · <a href="https://hermesbee.com/">首页</a> · <a href="https://github.com/dawn-jg">GitHub</a></div>
+</body>
+</html>

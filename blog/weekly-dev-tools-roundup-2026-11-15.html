@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Dev Tools Roundup: Agent Kanban, RSI Harnesses and the 3.1% MCP Ceiling | HermesBee</title>
+<meta name="description" content="Weekly dev tools roundup (Nov 15, 2026): kanzo's agent kanban, darwin-skill's ratchet, loopx's control plane, browserr's failure and the 3.1% MCP ceiling.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hermesbee.com/blog/weekly-dev-tools-roundup-2026-11-15">
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.75;color:#1a1a2e;background:#f8fafc}
+a{color:#6366f1}h1{font-size:1.9rem;line-height:1.3}h2{margin-top:36px;font-size:1.3rem}
+.meta{color:#64748b;font-size:.9rem;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:24px}
+code{background:#eef2ff;padding:2px 6px;border-radius:4px;font-size:.9em}
+table{border-collapse:collapse;width:100%;margin:16px 0}th,td{border:1px solid #e2e8f0;padding:8px 12px;text-align:left;font-size:.95rem}
+th{background:#eef2ff}.back{color:#64748b;text-decoration:none;font-size:.9rem}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Weekly Dev Tools Roundup: Agent Kanban, RSI Harnesses and the 3.1% MCP Ceiling",
+  "datePublished": "2026-11-15",
+  "author": {"@type": "Organization", "name": "HermesBee Team"},
+  "publisher": {"@type": "Organization", "name": "HermesBee", "url": "https://hermesbee.com"}
+}
+</script>
+<link rel="alternate" hreflang="en" href="https://hermesbee.com/blog/weekly-dev-tools-roundup-2026-11-15">
+<link rel="alternate" hreflang="zh" href="https://hermesbee.com/zh/blog/weekly-dev-tools-roundup-2026-11-15">
+<link rel="alternate" hreflang="x-default" href="https://hermesbee.com/blog/weekly-dev-tools-roundup-2026-11-15">
+</head>
+<body>
+<a class="back" href="https://hermesbee.com/">← HermesBee Home</a>
+<h1>Weekly Dev Tools Roundup: Agent Kanban, RSI Harnesses and the 3.1% MCP Ceiling</h1>
+<div class="meta">By <strong>HermesBee Team</strong> · Developer Tools · 2026-11-15 · 6 min read</div>
+
+<p>Every tool below was downloaded, checksummed and run before it was written about. That bar is lower than it sounds: most agent-tooling lists this week were assembled from star counts, and a good share of those counts were fake. These five survived contact with a real Windows machine.</p>
+
+<h2>The week in numbers: supply is free, distribution is not</h2>
+<p>GitHub gained <strong>3,868 MCP-tagged repositories in the seven days to November 15</strong>. Of all MCP repos created in the last 30 days, <strong>120 have more than 100 stars — 3.1%</strong>, the fourth consecutive week in the 2.7–3.5% band. That number has not moved: publishing a server costs an afternoon, getting an install costs a market.</p>
+<p>The vertical counts are just as blunt:</p>
+<table>
+<tr><th>Vertical</th><th>Repos</th><th>Week change</th></tr>
+<tr><td>scraper</td><td>188</td><td>−3 (rare decline)</td></tr>
+<tr><td>patent</td><td>24</td><td>0 (three weeks flat)</td></tr>
+<tr><td>domain</td><td>38</td><td>−1</td></tr>
+<tr><td>ecommerce</td><td>695</td><td>+47</td></tr>
+<tr><td>email</td><td>716</td><td>+65</td></tr>
+</table>
+<p>Two readings. The crowded lanes (email, ecommerce, SEO at 1,063) are crowded because a generic server is trivial to write. And a shrinking scraper count is not a shrinking need — it means people stopped writing their own scraper servers and started calling platforms. If you sell a scraping tool, your competition is an API key, not another GitHub repo.</p>
+
+<h2>1. kanzo — the board the agent reads from</h2>
+<p>1,191 stars, AGPL-3.0, Rust, a 4.7 MB single binary (2.6 MB Windows zip). It is a kanban board in your browser plus a stdio MCP server over the same SQLite file. The Windows build's <code>sha256</code> matched the published <code>.sha256</code>, <code>init</code> created <code>kanzo.db</code> and <code>config.toml</code>, <code>export --format markdown</code> worked, and the MCP handshake returned <code>serverInfo {kanzo, 0.4.2}</code> with <strong>10 tools</strong> — <code>create_task</code>, <code>list_tasks</code>, <code>next_task</code>, <code>update_task</code>, <code>add_comment</code>, <code>link_repo</code> and four more.</p>
+<p>The value is not the board. It is that a long-running agent now has an explicit place to take work <em>from</em>, instead of being told in a prompt what it is allowed to touch. Multi-agent setups that coordinate in prose break the moment two agents disagree; a task row with a status column does not. Caveat: AGPL-3.0 is fine for internal use and unusable if you intend to ship a paid desktop product around it.</p>
+
+<h2>2. darwin-skill — the improvement ratchet</h2>
+<p>6,915 stars, MIT, installable as an agent skill. It scores a skill on a 9-dimension rubric, proposes an improvement, tests it, then <strong>keeps or rolls back</strong> — one direction only, no drifting back and forth. It is listed in Microsoft's SkillOpt integration set, which is the strongest signal on this list that the idea is not a weekend experiment.</p>
+<p>The important part is the shape, not the tool: rubric, baseline, test, ratchet. Any team accumulating skills or prompts has the opposite pattern — append-only growth with no quality gate and no rollback point. Copy the gate. Do not copy the autonomous rewrite loop; a system that edits its own instructions without a human reading the diff is a liability, not a feature. Note the repository's last push was September 18, so treat it as a design reference rather than a maintained dependency.</p>
+
+<h2>3. loopx — the harness-neutral control plane</h2>
+<p>6,583 stars, Apache-2.0, and the clearest architectural statement of the week: it calls itself harness-neutral and explicitly supports Codex, Claude Code and DeepSeek Harness. State lives in local SQLite as four record types — <strong>goal, work, decision, result</strong> — so a 24/7 agent survives restarts and a human can read what it decided and why.</p>
+<p>You probably should not adopt it. Team-scale control planes carry integration costs that a single-machine setup never recovers. But the four tables are worth stealing verbatim: most "my agent went quiet for six hours" incidents are an unrecorded decision, not a crashed process. Persist the decision, not just the log.</p>
+
+<h2>4. browserr — a good reminder that example.com is not a test</h2>
+<p>32 stars, Apache-2.0, a Servo-based headless engine pitched as an auditable Chromium alternative. On Windows x64 the engine started, the loopback protocol answered <code>{'tabs':1,'active':0}</code>, <code>example.com</code> loaded, and <code>eval_js</code> returned properly typed values.</p>
+<p>Then reality: <code>news.ycombinator.com</code> and <code>github.com</code> both died after 15–17 seconds with <code>client error (Connect)</code>, and <code>zhihu.com/hot</code> rendered 35 characters because the SPA never executed. It cannot scrape anything real today. The lesson costs nothing to apply: benchmark against <em>your</em> targets, not a hello-world page. A tool that renders <code>example.com</code> in 0.4s and your real target never is a 0.</p>
+
+<h2>5. money4band — the platform tombstone</h2>
+<p>472 stars, Docker, and the single most useful document published this week: its supported-apps table marks <strong>Gradient, Wipter, Grass, Peer2Profit and ProxyBase as archived</strong>. That is not a tool review, it is a mortality record, and it matched our own telemetry exactly — a container that showed healthy for eight hours while transferring nothing, and another with nineteen days of zero output.</p>
+<p>Worth internalizing for anyone running passive-income containers or uptime dashboards: <strong>green status is not output</strong>. A container that is <code>running</code> with a fresh log line can be fully alive and completely useless because the service behind it is dead. Measure bytes moved and records written, not <code>RestartCount</code>.</p>
+
+<h2>The pattern: files, not features</h2>
+<p>Four of the five are the same move: the deliverable is a <strong>file format</strong> — a SQLite board, four state tables, a rubric plus a baseline, a status column — not a capability. Capabilities are commodity now; the durable part of an agent product is the artifact that a human and an agent both read and both agree on. That is also why the tombstone table made the list: knowing what is dead is worth more than another integration.</p>
+
+<h2>What this means for scraping work</h2>
+<p>The scraper vertical actually shrank this week (188 repos, −3), even as total MCP supply grew by nearly 4,000. Read that as market maturation: demand moved to people who want the page, not the repo. So the practical stack is unchanged — a local runtime for browser work, a scope file next to the prompt, and a ledger of what was fetched and what failed. <a href="https://hermesbee.com/products/unified-scraper-mcp">Unified Scraper MCP</a> covers content at volume; <a href="https://hermesbee.com/products/llm-scraper-mcp">LLM Scraper MCP</a> is for when describing the schema is easier than writing selectors; <a href="https://hermesbee.com/products/cf-bypass-browser-mcp">CF Bypass Browser MCP</a> removes a wall on pages you are authorized to read, so that a captcha stays an exception instead of becoming your architecture.</p>
+<p>For the full comparison of scraping servers read <a href="https://hermesbee.com/blog/best-mcp-servers-for-web-scraping-2026">this guide</a>, and for why thin API wrappers are losing, <a href="https://hermesbee.com/blog/mcp-ecosystem-2026-vendor-servers">the ecosystem piece</a>. Last week's picks are <a href="https://hermesbee.com/blog/weekly-dev-tools-roundup-2026-11-01">here</a>.</p>
+
+<h2>Bottom line</h2>
+<p>Ask three questions before installing anything from this list or next week's: <strong>what file does it leave behind, what does it do when the service behind it dies, and did anyone test it against a real target?</strong> kanzo passes all three. browserr fails the third. money4band exists to answer the second. The 3.1% ceiling is not a reason to stop publishing servers — it is a reason to spend the week after publishing on distribution instead of on a sixth tool.</p>
+
+<div class="meta" style="border:0;margin-top:32px">© 2026 HermesBee · <a href="https://hermesbee.com/">Home</a> · <a href="https://github.com/dawn-jg">GitHub</a></div>
+</body>
+</html>
