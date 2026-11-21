@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>不截图的桌面 Agent：用无障碍树操控 Windows 应用（11 月 22 日实测） | HermesBee</title>
+<meta name="description" content="本机实测 agent-desktop：把桌面应用读成 UIA 树，26 个 @ref、set-value 回读一致；另评 phonedriver 与 onlyread，以及截屏方案为什么贵十倍。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hermesbee.com/zh/blog/agent-desktop-control-accessibility-tree-2026">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "不截图的桌面 Agent：用无障碍树操控 Windows 应用",
+  "datePublished": "2026-11-22",
+  "author": {"@type": "Organization", "name": "HermesBee Team"},
+  "publisher": {"@type": "Organization", "name": "HermesBee", "url": "https://hermesbee.com"}
+}
+</script>
+<style>
+body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.85;color:#1a1a2e;background:#f8fafc}
+a{color:#6366f1}h1{font-size:1.9rem;line-height:1.3}h2{margin-top:36px;font-size:1.3rem}
+.meta{color:#64748b;font-size:.9rem;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:24px}
+code{background:#eef2ff;padding:2px 6px;border-radius:4px;font-size:.9em}
+table{border-collapse:collapse;width:100%;margin:16px 0}th,td{border:1px solid #e2e8f0;padding:8px 12px;text-align:left;font-size:.9rem}
+th{background:#eef2ff}.back{color:#64748b;text-decoration:none;font-size:.9rem}
+</style>
+<link rel="alternate" hreflang="en" href="https://hermesbee.com/blog/agent-desktop-control-accessibility-tree-2026">
+<link rel="alternate" hreflang="zh" href="https://hermesbee.com/zh/blog/agent-desktop-control-accessibility-tree-2026">
+<link rel="alternate" hreflang="x-default" href="https://hermesbee.com/blog/agent-desktop-control-accessibility-tree-2026">
+</head>
+<body>
+<a class="back" href="https://hermesbee.com/">← HermesBee 首页</a>
+<h1>不截图的桌面 Agent：用无障碍树操控 Windows 应用</h1>
+<div class="meta">By <strong>HermesBee Team</strong> · Developer Tools · 2026-11-22 · 6 分钟</div>
+
+<p>下面提到的工具，全部在本机 Windows 11 上装过、跑过，不是照 README 抄的。这周的主题比「computer use 很热」要具体：真正跑通的方案已经不再截屏，而是读结构化文本。其中一个工具完整跑通了「启动 → 快照 → 写入 → 回读 → 关闭」的全链路，投递结果带确认；另外两个值得知道，其中一个的思路值得直接搬走。</p>
+
+<h2>为什么截屏这一环最贵</h2>
+<p>视觉方案的每一步都要一张图。1440×900 的截图，在模型还没做任何判断之前就吃掉约一千个输入 token，而每一次点击之后屏幕变了，这张图还得重拍一次。随之而来的是两种失败：坐标会漂——窗口改大小、弹一条通知、或者 DPI 缩放和写提示词的那台机器不一样；应用的外壳又恰恰是截图最看不清的地方——标题栏文字、托盘图标、通知中心、原生菜单。</p>
+<p>无障碍接口把这两个问题一起解决。Windows 有 UIA，macOS 有 AX，都把角色、名称、值、位置返成一棵 JSON 树。Agent 读的是一串有名字的节点，按引用点一个，然后再读一遍确认。没有像素，没有坐标换算；两次快照做 diff，就能知道你这一步到底改了什么。成本账才是重点：过滤后的可交互树是几十个节点，不是一百万像素。</p>
+
+<h2>1. agent-desktop —— 本周唯一端到端跑通的</h2>
+<p>25,939 星，Apache-2.0，v1.3.1，装法就是 <code>npx -y agent-desktop@latest</code>。它只暴露原子命令——<code>snapshot</code>、<code>click</code>、<code>set-value</code>、<code>press</code>、<code>wait</code>、<code>launch</code>、<code>close-app</code>，循环交给你自己写。所以它能直接挂进已有的 Agent 链，而不要求你换一套运行时。</p>
+<p>实测过程：<code>status</code> 返回 <code>platform: windows</code>、<code>accessibility: granted</code>、<code>automation: not_required</code>；<code>list-apps</code> 按 pid 列出了正在跑的进程；<code>launch notepad</code> 之后 <code>snapshot --app notepad -i</code> 拿到 26 个 ref，覆盖文本区、菜单栏和标题栏按钮；对文本区执行 <code>set-value</code>，返回 <code>delivery: delivered_verified</code>；再 <code>get --property value</code> 回读，字符串完全一致；<code>close-app</code> 报 <code>process_instance_exited</code>。</p>
+<p>那个 verified 字段，是多数 computer-use 工具省掉的一步。点击返回 ok 只说明输入送出去了，不说明应用真的变了。投递确认加回读，才让一个 Agent 循环可以在没人看着的时候跑。</p>
+<table>
+<tr><th>约束</th><th>实际情况</th></tr>
+<tr><td><code>type</code>、右键、悬停、拖拽</td><td>必须加 <code>--headed</code>，会动真光标、抢焦点</td></tr>
+<tr><td>两个一模一样的按钮</td><td>ref 无法区分，只能按坐标 headed 点</td></tr>
+<tr><td>窗口被最小化</td><td>所有节点报 <code>offscreen</code>，先 <code>restore</code></td></tr>
+<tr><td>Session 0、锁屏、UAC 安全桌面、别人的会话</td><td>树是空的。定时任务必须跑在已登录的交互桌面上</td></tr>
+<tr><td><code>win+l</code>、<code>alt+f4</code>、<code>alt+tab</code></td><td>默认拒绝——合理，虽然略烦</td></tr>
+</table>
+<p>凡控件接受输入，就优先用 <code>set-value</code> 而不是 <code>type</code>：一条命令、不改焦点、不受键盘布局影响。Chromium / Electron 应用第一次读出来的树偏薄，加超时再判，别急着说它读不了。</p>
+
+<h2>2. phonedriver —— 手机上的同一个思路</h2>
+<p>335 星，AGPL-3.0，一套 CLI 加 MCP 同时管 Android 和 iPhone。它把屏幕读成编号列表，按 <code>@eN</code> 操作，宣称比老的 mobile MCP 省 6.9 倍 token；付款这类流程强制要人确认，这个默认值是对的——凡能花钱的动作都该有人点头。</p>
+<p>本机装完自检通过（<code>doctor</code> → <code>ok adb server</code>），但手边没有真机，所以实际能力算未验证。用之前先知道两条：AGPL-3.0 不能闭源二次分发；Windows 下接 iOS 需要微软商店「Apple 设备」走 usbmuxd，未验证。它和桌面 UIA 共用的「编号读屏」模型才是可迁移的部分，具体这个工具还早。</p>
+
+<h2>3. onlyread —— 把「只读」做成机制，不靠提示词</h2>
+<p>109 星，Chrome MV3 扩展，在 <code>send</code>、<code>post</code>、<code>edit</code>、<code>delete</code> 离开浏览器之前直接拒掉。这和系统提示里写一句「不要提交表单」是两回事。如果你让 Agent 用你已登录的会话去做调研，你要的其实是这个保证：最坏情况是白点一下，而不是你的账号下面多一条评论。项目很小、AGPL、覆盖面靠站点白名单——当模式抄可以，当依赖不行。</p>
+
+<h2>可以看，但别急着换的</h2>
+<p>两个自托管监控这周都带着很实的星数：<strong>nightingale</strong>（夜莺，13,511 星，Apache-2.0，Go）已经在告警平台里内置 AI agent 和 MCP server；<strong>beszel</strong>（27,532 星，MIT）是 hub + agent 两个二进制，带 OAuth 和 API。都符合本地优先的偏好，但对单机来说，一个 uptime 脚本加告警路由就够了。真正值得注意的是：<strong>监控正在变成 Agent 可读的东西</strong>——一个能用名字查询的指标接口，比一块漂亮面板有用。</p>
+<p>还得写一条反向提醒，否则这份清单不诚实：GitHub 上仍有一批 Blender「AI MCP」仓库在刷星，描述几乎一字不差、语言标注为空。星数不是能跑的证据——本周唯一完整验证过的工具，星数只有它们的十分之一。</p>
+
+<h2>对抓取这件事的意义</h2>
+<p>浏览器这一侧在收敛到同一个结论。DOM 本来就是带额外标记的无障碍树，能在反爬变化里活下来的采集器，读的是语义结构而不是像素位置。做法：一次导航，在页面上下文里抽结构化内容，记下哪些失败了——不是给失败画面截图。</p>
+<p><a href="https://hermesbee.com/zh/products/unified-scraper-mcp">Unified Scraper MCP</a> 负责规模化取内容，<a href="https://hermesbee.com/zh/products/smart-scraper-mcp">Smart Scraper MCP</a> 适合「描述字段比写选择器容易」的场景，<a href="https://hermesbee.com/zh/products/cf-bypass-browser-mcp">CF Bypass Browser MCP</a> 用来让「你有权访问的页面上的验证」继续当例外，而不是变成整个架构。把这些接进 Agent 之前，先看<a href="https://hermesbee.com/zh/blog/mcp-server-security-guide">MCP 安全指南</a>里的工具投毒与权限边界；上周的五个工具在<a href="https://hermesbee.com/zh/blog/weekly-dev-tools-roundup-2026-11-15">这里</a>。</p>
+
+<h2>结论</h2>
+<p>2026 年的桌面 Agent 栈，卖点不是「视觉模型更强」，而是结构化状态：一棵能做 diff 的树、一个能点的引用、一次能信的投递确认。评估任何这类工具，问三件事——它有没有报告验证过的结果状态、它给下一步留下什么可读的东西、在锁屏或非交互会话下会怎样。agent-desktop 三条都过，接起来一个下午。截屏那套仍然能用，只是贵十倍，而且窗口一动就静默出错。</p>
+
+<div class="meta" style="border:0;margin-top:32px">© 2026 HermesBee · <a href="https://hermesbee.com/">首页</a> · <a href="https://github.com/dawn-jg">GitHub</a></div>
+</body>
+</html>

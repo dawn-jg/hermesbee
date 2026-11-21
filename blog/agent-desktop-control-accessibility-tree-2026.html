@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent Desktop Control Without Screenshots: UIA Trees Beat Pixels | HermesBee</title>
+<meta name="description" content="Tested on Windows 11: agent-desktop reads desktop apps as UIA JSON (26 refs, set-value verified), plus phonedriver and onlyread — and why pixels cost 10x.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hermesbee.com/blog/agent-desktop-control-accessibility-tree-2026">
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.75;color:#1a1a2e;background:#f8fafc}
+a{color:#6366f1}h1{font-size:1.9rem;line-height:1.3}h2{margin-top:36px;font-size:1.3rem}
+.meta{color:#64748b;font-size:.9rem;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:24px}
+code{background:#eef2ff;padding:2px 6px;border-radius:4px;font-size:.9em}
+table{border-collapse:collapse;width:100%;margin:16px 0}th,td{border:1px solid #e2e8f0;padding:8px 12px;text-align:left;font-size:.95rem}
+th{background:#eef2ff}.back{color:#64748b;text-decoration:none;font-size:.9rem}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Agent Desktop Control Without Screenshots: UIA Trees Beat Pixels",
+  "datePublished": "2026-11-22",
+  "author": {"@type": "Organization", "name": "HermesBee Team"},
+  "publisher": {"@type": "Organization", "name": "HermesBee", "url": "https://hermesbee.com"}
+}
+</script>
+<link rel="alternate" hreflang="en" href="https://hermesbee.com/blog/agent-desktop-control-accessibility-tree-2026">
+<link rel="alternate" hreflang="zh" href="https://hermesbee.com/zh/blog/agent-desktop-control-accessibility-tree-2026">
+<link rel="alternate" hreflang="x-default" href="https://hermesbee.com/blog/agent-desktop-control-accessibility-tree-2026">
+</head>
+<body>
+<a class="back" href="https://hermesbee.com/">← HermesBee Home</a>
+<h1>Agent Desktop Control Without Screenshots: UIA Trees Beat Pixels</h1>
+<div class="meta">By <strong>HermesBee Team</strong> · Developer Tools · 2026-11-22 · 6 min read</div>
+
+<p>Every tool below was installed and driven on a real Windows 11 machine this week, not skimmed from a README. The theme that emerged is narrower than "computer use is hot": the stack that actually worked stopped taking screenshots and started reading structured text. One tool passed a full launch → snapshot → write → read-back → close cycle with verified delivery. The rest are worth knowing, and one is worth stealing an idea from.</p>
+
+<h2>Why the screenshot loop is the expensive part</h2>
+<p>A vision-based agent loop costs you a PNG per step. A 1440×900 capture is roughly a thousand input tokens before the model has decided anything, and it pays that again after every click because the screen changed. Two failure modes follow. Coordinates drift when a window resizes, a notification appears, or DPI scaling differs from the machine the prompt was written on. And the shell around the app — title bar text, tray icons, notification center, menus that render natively — is exactly where screenshots are least legible.</p>
+<p>Accessibility APIs solve both. Windows exposes UIA, macOS exposes AX, and both return a tree of roles, names, values and bounds as JSON. The agent reads a list of named things, clicks one by reference, then re-reads to confirm. No pixels, no coordinate math, and a diff between two snapshots tells you what your action actually changed. The cost model is the point: a filtered interactive tree is tens of nodes, not a megapixel.</p>
+
+<h2>1. agent-desktop — the one that passed end to end</h2>
+<p>25,939 stars, Apache-2.0, v1.3.1, and <code>npx -y agent-desktop@latest</code> is the whole install. It exposes atomic commands only — <code>snapshot</code>, <code>click</code>, <code>set-value</code>, <code>press</code>, <code>wait</code>, <code>launch</code>, <code>close-app</code> — and leaves the loop to you, which is why it drops into an existing agent harness instead of demanding its own runtime.</p>
+<p>The test: <code>status</code> returned <code>platform: windows</code>, <code>accessibility: granted</code>, <code>automation: not_required</code>. <code>list-apps</code> enumerated the live processes by pid. <code>launch notepad</code> followed by <code>snapshot --app notepad -i</code> produced a 26-ref tree of the editor, menu bar and title buttons in the machine's own locale. <code>set-value</code> on the text field came back <code>delivery: delivered_verified</code>, <code>get --property value</code> read the string back identically, and <code>close-app</code> reported <code>process_instance_exited</code>.</p>
+<p>That "verified" field is the part most computer-use tools skip. A click that returns ok tells you the input was sent, not that the app changed. Delivery confirmation plus a read-back is what makes an agent loop safe to run unattended.</p>
+<table>
+<tr><th>Constraint</th><th>What happens</th></tr>
+<tr><td><code>type</code>, right-click, hover, drag</td><td>Requires <code>--headed</code>; it drives the real cursor, so it steals focus</td></tr>
+<tr><td>Two identical twin buttons</td><td>Indistinguishable by ref; need a headed mouse click at coordinates</td></tr>
+<tr><td>Minimized window</td><td>Every node reports <code>offscreen</code> — restore first</td></tr>
+<tr><td>Session 0, lock screen, UAC prompt, other user session</td><td>Tree is empty. Scheduled jobs must run on a logged-in interactive desktop</td></tr>
+<tr><td><code>win+l</code>, <code>alt+f4</code>, <code>alt+tab</code></td><td>Rejected by default — sensible, if mildly annoying</td></tr>
+</table>
+<p>Prefer <code>set-value</code> over <code>type</code> whenever the control accepts it: one command, no focus change, no keyboard layout surprises. Chromium and Electron shells return a thin tree on first read, so give them a longer timeout before concluding the app is unreadable.</p>
+
+<h2>2. phonedriver — the same idea for phones</h2>
+<p>335 stars, AGPL-3.0, one CLI plus MCP server for both Android and iPhone. It reads the screen as a numbered list and you act on <code>@eN</code>, claiming 6.9× fewer tokens than the older mobile MCP servers. It also gates payment flows behind an explicit human confirmation, which is the right default for anything that can spend money.</p>
+<p>On this machine it installed and self-checked (<code>doctor</code> → <code>ok adb server</code>) but there was no device attached, so treat it as unproven for real work. Two caveats before you plan around it: AGPL-3.0 blocks closed-source redistribution, and iOS on Windows needs the Microsoft Store "Apple Devices" package for usbmuxd, a path we have not verified. The duplicate screen-readout model it shares with desktop UIA is the transferable idea; the specific tool is still early.</p>
+
+<h2>3. onlyread — read-only as a mechanism, not a prompt</h2>
+<p>109 stars, a Chrome MV3 extension that rejects <code>send</code>, <code>post</code>, <code>edit</code> and <code>delete</code> actions before they leave the browser. That is a different layer from "please do not submit forms" in a system prompt. If you let an agent drive a logged-in session for research, this is the guarantee you actually want: the worst case is a wasted click, not a published comment under your name. Small project, AGPL, coverage depends on a site allowlist — read it as a pattern to copy into your own automation, not a product to depend on.</p>
+
+<h2>Worth a look, not a migration</h2>
+<p>Two self-hosted monitors showed up with serious star counts: <strong>nightingale</strong> (13,511, Apache-2.0, Go) now ships its own AI agent and MCP server inside the alerting platform, and <strong>beszel</strong> (27,532, MIT) is a two-binary hub-and-agent stack with OAuth and an API. Both fit a local-first preference, but neither beats a plain uptime script plus alert routing for a single machine. The interesting part is that monitoring is becoming agent-readable — a metrics endpoint an LLM can query by name is more useful than a pretty dashboard.</p>
+<p>One anti-recommendation, because the list would be dishonest without it: a cluster of Blender "AI MCP" repositories is still farming stars with near-identical descriptions and no declared language. Star count is not evidence of a working product, and this week's only fully verified tool had a tenth of their stars.</p>
+
+<h2>The shift that matters for scraping work</h2>
+<p>Browser work is converging on the same conclusion. A DOM is an accessibility tree with extra markup, and the scraper that survives anti-bot changes is the one that reads semantics rather than pixel positions. Concretely: navigate once, extract structured content in the page context, and record what failed — not a screenshot of the failure.</p>
+<p><a href="https://hermesbee.com/products/unified-scraper-mcp">Unified Scraper MCP</a> covers content at volume, <a href="https://hermesbee.com/products/smart-scraper-mcp">Smart Scraper MCP</a> handles "describe the fields, skip the selectors", and <a href="https://hermesbee.com/products/cf-bypass-browser-mcp">CF Bypass Browser MCP</a> keeps a challenge on a page you are authorized to read from becoming your entire architecture. If you are wiring any of these into an agent, the <a href="https://hermesbee.com/blog/mcp-server-security-guide-2026">MCP security guide</a> covers tool poisoning and scope limits; last week's tool picks are <a href="https://hermesbee.com/blog/weekly-dev-tools-roundup-2026-11-15">here</a>.</p>
+
+<h2>Bottom line</h2>
+<p>The 2026 desktop agent stack is not "better vision models". It is structured state: a tree you can diff, a reference you can click, and a delivery check you can trust. Ask three questions of any tool in this space — does it report a verified post-state, what does it leave behind for the next step to read, and what happens on a locked or non-interactive session. agent-desktop answers all three and takes an afternoon to wire up. The screenshot loop still works; it just costs ten times more to run and fails quietly when the window moves.</p>
+
+<div class="meta" style="border:0;margin-top:32px">© 2026 HermesBee · <a href="https://hermesbee.com/">Home</a> · <a href="https://github.com/dawn-jg">GitHub</a></div>
+</body>
+</html>
