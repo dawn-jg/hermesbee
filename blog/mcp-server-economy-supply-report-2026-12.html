@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCP Server Economy Report: 5,185 New Servers a Week, 1.99% Hit Rate | HermesBee</title>
+<meta name="description" content="December 2026 MCP server supply report: 5,185 new MCP repos a week, a 1.99% hit rate, star inflation from forked templates, the least-served verticals, and a harness benchmark showing interfaces decide agent scores.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hermesbee.com/blog/mcp-server-economy-supply-report-2026-12">
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.75;color:#1a1a2e;background:#f8fafc}
+a{color:#6366f1}h1{font-size:1.9rem;line-height:1.3}h2{margin-top:36px;font-size:1.3rem}
+.meta{color:#64748b;font-size:.9rem;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:24px}
+code{background:#eef2ff;padding:2px 6px;border-radius:4px;font-size:.9em}
+table{border-collapse:collapse;width:100%;margin:16px 0}th,td{border:1px solid #e2e8f0;padding:8px 12px;text-align:left;font-size:.95rem}
+th{background:#eef2ff}.back{color:#64748b;text-decoration:none;font-size:.9rem}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "MCP Server Economy Report: 5,185 New Servers a Week, 1.99% Hit Rate",
+  "description": "December 2026 MCP server supply report: 5,185 new MCP repos a week, a 1.99% hit rate, star inflation, least-served verticals, and why the harness decides agent scores.",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "author": {"@type": "Organization", "name": "HermesBee Team"},
+  "publisher": {"@type": "Organization", "name": "HermesBee", "url": "https://hermesbee.com"},
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://hermesbee.com/blog/mcp-server-economy-supply-report-2026-12"}
+}
+</script>
+<link rel="alternate" hreflang="en" href="https://hermesbee.com/blog/mcp-server-economy-supply-report-2026-12">
+<link rel="alternate" hreflang="zh" href="https://hermesbee.com/zh/blog/mcp-server-economy-supply-report-2026-12">
+<link rel="alternate" hreflang="x-default" href="https://hermesbee.com/blog/mcp-server-economy-supply-report-2026-12">
+</head>
+<body>
+<a class="back" href="https://hermesbee.com/">← HermesBee Home</a>
+<h1>MCP Server Economy Report: 5,185 New Servers a Week and a 1.99% Hit Rate</h1>
+<div class="meta">By <strong>HermesBee Team</strong> · Developer Tools · December 6, 2026 · 6 min read</div>
+
+<p>Most "best MCP servers" posts are lists of what someone happened to like. This one is the supply side: how much is being built, how much of it is real, and where the shelves are still empty. Every number below comes from GitHub's search API, pulled in the same window and cross-checked against each repository's own metadata.</p>
+
+<h2>The supply numbers</h2>
+<p>Repositories created under <code>topic:mcp</code> in the seven days ending December 6, 2026: <strong>5,185</strong>. Two weeks ago the same query returned 4,919 — a 5.4% week-over-week increase. The curve is not flattening.</p>
+<p>The interesting number is the conversion rate. Of those thousands of new servers, only 103 repos created in the last 30 days have more than 100 stars. That works out to a <strong>1.99% weekly hit rate</strong>, and it is the sixth consecutive period below 2%.</p>
+
+<table>
+<tr><th>Metric</th><th>Value</th><th>What it means</th></tr>
+<tr><td>New <code>topic:mcp</code> repos (7d)</td><td>5,185</td><td>+5.4% in two weeks</td></tr>
+<tr><td>New repos with 100+ stars (30d)</td><td>103</td><td>Supply vastly outruns attention</td></tr>
+<tr><td>7-day hit rate</td><td>1.99%</td><td>6th period under 2%</td></tr>
+<tr><td>Browser-agent repos (7d)</td><td>14</td><td>Narrowest label pool in the ecosystem</td></tr>
+</table>
+
+<h2>Star counts stopped being a signal</h2>
+<p>This week produced the clearest evidence yet that stars are gameable at scale. A batch of repositories appeared within a single day, all built on the same template, with fork-to-star ratios that no organic project reaches:</p>
+<ul>
+<li><code>orca-community</code> — fork/stars ratio 73.7%</li>
+<li><code>LocalSend-Connect</code> — 73.0%</li>
+<li><code>freellmapi-hub</code> — 72.8%</li>
+<li><code>phonebox-pro</code> — 71.3%</li>
+</ul>
+<p>Add the pre-activated "repack" repositories — Office, KeyShot, Topaz clones, all somehow written in Rust, all with a 0.0% fork ratio and no declared language — and the conclusion writes itself. If a desktop MCP has 800 stars and zero forks, it is not a project, it is a download link with a README.</p>
+<p>A working filter: drop anything with <code>fork/stars &gt; 25%</code> or an empty language field when everything else in its batch shares the same description. We apply this before any tool reaches a test bench, and it removes roughly one in five candidates.</p>
+
+<h2>Where the empty shelves still are</h2>
+<p>Against 5,185 new servers a week, the vertical topic counts are almost embarrassing. These are absolute totals across the whole ecosystem, not per-week figures:</p>
+<table>
+<tr><th>Vertical</th><th>Repos</th><th>Read</th></tr>
+<tr><td>MCP + patent</td><td>27</td><td>Flat for two weeks</td></tr>
+<tr><td>MCP + domain</td><td>43</td><td>+1 in two weeks</td></tr>
+<tr><td>MCP + b2b</td><td>161</td><td>+6 in two weeks</td></tr>
+<tr><td>MCP + monitoring</td><td>526</td><td>Underserved for the size of the budget</td></tr>
+<tr><td>MCP + computer-use</td><td>1,060</td><td>+52 in two weeks — the hot narrow pool</td></tr>
+</table>
+<p>The pattern: verticals with an obvious buyer and a real budget — patent prior-art, domain expiry, B2B lead data — have the fewest implementations. Horizontal "search the web" servers have thousands. The demand is not where the supply is.</p>
+
+<h2>The finding that should change how you evaluate desktop agents</h2>
+<p>The most useful piece of research this week was a benchmark, not a tool. Harness2 (Apache-2.0) parameterizes a GUI agent across 3 protocols, 3 action interfaces, 7 history/screenshot strategies and 2 resolutions — 126 configurations, 55 fixed OSWorld tasks.</p>
+<p>The headline result: hold the model fixed at Qwen3.8 Flash Next, change only the action interface, and the score falls from <strong>81.64 to 28.90</strong>. Same weights, same tasks, 2.8x difference.</p>
+<p>That means a large fraction of what we call "model capability" on a desktop is actually interface design: how you name targets, whether you separate observe from act, how much screenshot history you carry, and how many tokens your tool schema burns before the model has done anything. A six-tool flat schema at roughly 1.7k tokens leaves room to work. A 27-tool schema costs you the first third of your context window on documentation.</p>
+
+<h2>A buying checklist for MCP servers</h2>
+<p>If you are wiring a server into an agent this month, four checks filter most of the noise:</p>
+<ol>
+<li><strong>Runtime cost.</strong> A single binary that needs no Node or Python environment installs in one step and cannot break on a dependency bump. Python servers pinning <code>mcp&lt;2</code> are telling you something about the SDK's churn.</li>
+<li><strong>Schema size.</strong> Run <code>tools/list</code> and count the tokens before you trust the server. Flat, well-named tools beat a deep tree of verbs.</li>
+<li><strong>License.</strong> "Non-commercial plus commercial dual license" means you cannot ship it inside a product. Read this before you build a workflow on top of it.</li>
+<li><strong>Local, one-time, no key.</strong> Every subscription data API you add is a recurring line item and a third party that sees your requests.</li>
+</ol>
+
+<h2>What this means if you are building one</h2>
+<ul>
+<li>Pick a vertical with under 200 repos, not a horizontal with 5,000. Patent monitoring, domain expiry and B2B lead enrichment are all still thin — we cover the patent case in <a href="https://hermesbee.com/blog/patent-search-tools-comparison-2026">our patent tool comparison</a>.</li>
+<li>Ship something that runs without a runtime. The Windows single-executable path is now well-trodden and it is the cheapest differentiator available.</li>
+<li>Price once. The teams that need patent or lead data are not going to add another SaaS line for a task they run twice a week.</li>
+</ul>
+
+<h2>Summary</h2>
+<p>MCP supply is growing 5% a week and converting to attention at under 2%. Stars are contaminated by templated fork batches, so metadata hygiene beats popularity when you evaluate. The empty shelves are all vertical, all with paying buyers. And if you are building anything that touches a desktop, spend your effort on the interface — this week's benchmark says the harness is worth more than the model.</p>
+<p>For the servers we run ourselves, see the <a href="https://hermesbee.com/products/">HermesBee product line</a> — local, one-time purchase, no API keys. Extraction and scraping work is covered by <a href="https://hermesbee.com/products/llm-scraper-mcp">LLM Scraper MCP</a>, and the patent vertical by <a href="https://hermesbee.com/products/patentwatch">PatentWatch</a>. If you are choosing between servers rather than building them, the earlier <a href="https://hermesbee.com/blog/mcp-ecosystem-2026-vendor-servers">MCP ecosystem breakdown</a> and the <a href="https://hermesbee.com/blog/mcp-server-security-guide-2026">MCP security guide</a> cover the parts this post does not.</p>
+
+<div class="meta" style="border:0;margin-top:32px">© 2026 HermesBee · <a href="https://hermesbee.com/">Home</a> · <a href="https://github.com/dawn-jg">GitHub</a></div>
+</body>
+</html>

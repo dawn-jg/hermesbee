@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCP 服务器供应报告：每周新增 5185 个，命中率只有 1.99% | HermesBee</title>
+<meta name="description" content="2026 年 12 月 MCP 服务器供应侧报告：一周新增 5185 个仓、7 日破百星率 1.99%、模板化 fork 刷星、专利/域名/B2B 垂类仍几乎空白，以及「接口比模型更决定桌面 Agent 分数」的实测数据。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hermesbee.com/zh/blog/mcp-server-economy-supply-report-2026-12">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "MCP 服务器供应报告：每周新增 5185 个，命中率只有 1.99%",
+  "description": "2026 年 12 月 MCP 服务器供应侧报告：新增速度、刷星手法、垂类空位与桌面 Agent 接口实测。",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "author": {"@type": "Organization", "name": "HermesBee Team"},
+  "publisher": {"@type": "Organization", "name": "HermesBee", "url": "https://hermesbee.com"},
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://hermesbee.com/zh/blog/mcp-server-economy-supply-report-2026-12"}
+}
+</script>
+<style>
+body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.75;color:#1a1a2e;background:#f8fafc}
+a{color:#6366f1}h1{font-size:1.9rem;line-height:1.3}h2{margin-top:36px;font-size:1.3rem}
+.meta{color:#64748b;font-size:.9rem;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:24px}
+code{background:#eef2ff;padding:2px 6px;border-radius:4px;font-size:.9em}
+table{border-collapse:collapse;width:100%;margin:16px 0}th,td{border:1px solid #e2e8f0;padding:8px 12px;text-align:left;font-size:.9rem}
+th{background:#eef2ff}.back{color:#64748b;text-decoration:none;font-size:.9rem}
+</style>
+<link rel="alternate" hreflang="en" href="https://hermesbee.com/blog/mcp-server-economy-supply-report-2026-12">
+<link rel="alternate" hreflang="zh" href="https://hermesbee.com/zh/blog/mcp-server-economy-supply-report-2026-12">
+<link rel="alternate" hreflang="x-default" href="https://hermesbee.com/blog/mcp-server-economy-supply-report-2026-12">
+</head>
+<body>
+<a class="back" href="https://hermesbee.com/">← HermesBee 首页</a>
+<h1>MCP 服务器供应报告：每周新增 5185 个，命中率只有 1.99%</h1>
+<div class="meta">By <strong>HermesBee Team</strong> · Developer Tools · 2026年12月6日 · 6 分钟</div>
+
+<p>市面上大部分「最佳 MCP 服务器」文章，本质是某个人碰巧喜欢的清单。这篇看的是供给侧：到底在造多少、其中多少是真的、哪些货架空着。所有数字都来自 GitHub 搜索接口同一时间窗的抓取，并逐仓核对了元数据。</p>
+
+<h2>一周 5185 个新仓，破百星率 1.99%</h2>
+<p>截至 2026 年 12 月 6 日的七天内，<code>topic:mcp</code> 下新建仓库 <strong>5185 个</strong>；两周前同一查询是 4919 个，环比 +5.4%——曲线没有放缓的意思。</p>
+<p>真正值得看的是转化率：近 30 天新建的这几千个服务器里，只有 103 个仓破 100 星。折成周口径是 <strong>1.99% 的命中率</strong>，而且已经连续第 6 期低于 2%。</p>
+
+<table>
+<tr><th>指标</th><th>数值</th><th>含义</th></tr>
+<tr><td>新增 <code>topic:mcp</code> 仓（7 天）</td><td>5185</td><td>两周 +5.4%</td></tr>
+<tr><td>30 天内破百星的仓</td><td>103</td><td>供给远快于注意力</td></tr>
+<tr><td>7 日命中率</td><td>1.99%</td><td>第 6 期低于 2%</td></tr>
+<tr><td>浏览器 Agent 仓（7 天）</td><td>14</td><td>全生态最窄的标签池</td></tr>
+</table>
+
+<h2>星数已经不能当信号用了</h2>
+<p>本周出现了一批很典型的批量刷星：同一天上线、同一套模板、fork/星比高到正常项目不可能达到的水平。</p>
+<ul>
+<li><code>orca-community</code> — fork/星比 73.7%</li>
+<li><code>LocalSend-Connect</code> — 73.0%</li>
+<li><code>freellmapi-hub</code> — 72.8%</li>
+<li><code>phonebox-pro</code> — 71.3%</li>
+</ul>
+<p>再算上那批「预激活搬运包」——Office、KeyShot、Topaz 的克隆仓，fork 比全为 0.0%、语言字段空着、却全都写着 Rust——结论不用推导。一个桌面 MCP 有 800 星、0 个 fork，它不是项目，是一个带 README 的下载链接。</p>
+<p>一个能用的过滤规则：<code>fork/星 &gt; 25%</code>，或语言字段为空且同一批仓共用同一句描述，直接排除。我们让任何工具进测试台之前都会先过这道闸，大约筛掉五分之一的候选。</p>
+
+<h2>货架空着的地方</h2>
+<p>对比每周 5185 的新增量，下面这些垂类的绝对存量少得刺眼（是全生态总量，不是周增量）：</p>
+<table>
+<tr><th>垂类</th><th>仓数</th><th>解读</th></tr>
+<tr><td>MCP + 专利 patent</td><td>27</td><td>两周零增长</td></tr>
+<tr><td>MCP + 域名 domain</td><td>43</td><td>两周 +1</td></tr>
+<tr><td>MCP + B2B</td><td>161</td><td>两周 +6</td></tr>
+<tr><td>MCP + 监控 monitoring</td><td>526</td><td>相对预算规模明显不足</td></tr>
+<tr><td>MCP + computer-use</td><td>1060</td><td>两周 +52，最热的窄池</td></tr>
+</table>
+<p>规律很清楚：有明确买家、有真实预算的垂类——专利现有技术检索、域名掉落监控、B2B 线索——实现最少；而「帮我搜网页」这种横向功能有几千个。需求的位置和供给的位置是错开的。</p>
+
+<h2>一个应该改变你选型方式的实测结论</h2>
+<p>本周最有价值的东西不是某个工具，而是一份评测框架。Harness2（Apache-2.0）把 GUI Agent 的评测拆成 3 种协议 × 3 种动作接口 × 7 种历史/截图策略 × 2 种分辨率 = 126 种配置，跑 55 个固定的 OSWorld 任务。</p>
+<p>核心结果：模型固定为 Qwen3.8 Flash Next，<strong>只换动作接口</strong>，分数从 <strong>81.64 掉到 28.90</strong>。同样的权重、同样的任务，差 2.8 倍。</p>
+<p>换句话说，我们平时说的「模型在桌面上有多强」，很大一部分其实是接口设计：目标怎么命名、observe 和 act 是否分开、带多少截图历史、工具 schema 在模型动手之前先吃掉多少 token。6 个扁平工具、约 1.7k tokens，模型还有空间干活；27 个工具的 schema，光说明书就占掉三分之一上下文。</p>
+
+<h2>接入前的四条检查</h2>
+<ol>
+<li><strong>运行时要多贵。</strong>单 exe、不依赖 Node 或 Python 环境的，装一步就能跑，也不会被某次依赖升级搞崩。Python 服务器在 <code>requirements.txt</code> 里钉 <code>mcp&lt;2</code>，本身就是 SDK churn 的告示。</li>
+<li><strong>schema 有多大。</strong>信任之前先跑一次 <code>tools/list</code> 数 token。命名清楚的扁平工具集，永远好过一棵很深的动词树。</li>
+<li><strong>许可证。</strong>「非商用 + 商业双授权」意味着你不能把它嵌进自己的产品里卖。在国内尤其要注意：很多看起来开源的仓是双授权，商用要单独买。</li>
+<li><strong>本地、买断、无 Key。</strong>每加一个订阅制数据 API，就多一条持续账单，也多一个能看到你请求的第三方。等保和密评场景下，这一条通常是硬要求。</li>
+</ol>
+
+<h2>如果你打算自己做一个</h2>
+<ul>
+<li>挑一个存量不到 200 个仓的垂类，别去挤存量为 5000 的横向赛道。专利监控、域名掉落、B2B 线索都还很薄——专利这块我们单独做过 <a href="https://hermesbee.com/zh/blog/patent-search-tools-comparison">工具对比</a>。</li>
+<li>让产品不需要运行时。Windows 单 exe 这条路已经被走通，而且它是现在最便宜的差异化。</li>
+<li>只收一次钱。需要专利或线索数据的团队，不会为一个每周跑两次的任务再加一条 SaaS 订阅。</li>
+<li>中文文档不要等「以后补」。现有工具九成只有英文 README，而中文侧的合规话术（迁移路线、数据不出境、报告可交付）几乎没人写，这是最容易拿下的位子。</li>
+</ul>
+
+<h2>总结</h2>
+<p>MCP 供给每周涨 5%，转化成注意力的不到 2%；星数被模板化 fork 污染，所以选型时看元数据卫生比看热度可靠；空货架全在垂类，而且都有付钱的买家；只要碰桌面，力气就该花在接口上——本周的实测说，harness 比模型更值钱。</p>
+<p>我们自己跑的那批服务器见 <a href="https://hermesbee.com/products/">HermesBee 产品线</a>：本地运行、一次性买断、不需要 API Key。抓取类工作用 <a href="https://hermesbee.com/products/llm-scraper-mcp">LLM Scraper MCP</a>，专利垂类用 <a href="https://hermesbee.com/products/patentwatch">PatentWatch</a>。如果你是在「选服务器」而不是「造服务器」，可以接着看 <a href="https://hermesbee.com/zh/blog/mcp-ecosystem-2026-vendor-servers">MCP 生态全景</a>和 <a href="https://hermesbee.com/zh/blog/mcp-server-security-guide">MCP 安全指南</a>。</p>
+
+<div class="meta" style="border:0;margin-top:32px">© 2026 HermesBee · <a href="https://hermesbee.com/">首页</a> · <a href="https://github.com/dawn-jg">GitHub</a></div>
+</body>
+</html>
