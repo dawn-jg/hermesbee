@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCP 生态周报：三个抓取服务器实测、9 万个注册条目、以及 24 倍的 schema 税（2026年12月13日）| HermesBee</title>
+<meta name="description" content="MCP 生态周报（2026年12月13日）：三个抓取类服务器真实二进制实测、930 字符 vs 22260 字符的 schema 差、每任务 1.09 万 vs 4.86 万 token，以及注册表突破 9 万个服务器。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hermesbee.com/zh/blog/weekly-mcp-roundup-2026-12-13">
+<style>
+body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.85;color:#1a1a2e;background:#f8fafc}
+a{color:#6366f1}h1{font-size:1.7rem;line-height:1.4}h2{margin-top:36px;font-size:1.3rem}
+.meta{color:#64748b;font-size:.9rem;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:24px}
+code{background:#eef2ff;padding:2px 6px;border-radius:4px;font-size:.9em}
+table{border-collapse:collapse;width:100%;margin:16px 0}th,td{border:1px solid #e2e8f0;padding:8px 12px;text-align:left;font-size:.95rem}
+th{background:#eef2ff}.back{color:#64748b;text-decoration:none;font-size:.9rem}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "MCP 生态周报：三个抓取服务器实测、9 万个注册条目、以及 24 倍的 schema 税（2026年12月13日）",
+  "datePublished": "2026-12-13",
+  "author": {"@type": "Organization", "name": "HermesBee Team"},
+  "publisher": {"@type": "Organization", "name": "HermesBee", "url": "https://hermesbee.com"}
+}
+</script>
+<link rel="alternate" hreflang="en" href="https://hermesbee.com/blog/weekly-mcp-roundup-2026-12-13">
+<link rel="alternate" hreflang="zh" href="https://hermesbee.com/zh/blog/weekly-mcp-roundup-2026-12-13">
+<link rel="alternate" hreflang="x-default" href="https://hermesbee.com/blog/weekly-mcp-roundup-2026-12-13">
+</head>
+<body>
+<a class="back" href="https://hermesbee.com/zh/">← HermesBee 首页</a>
+<h1>MCP 生态周报：三个抓取服务器实测、9 万个注册条目、以及 24 倍的 schema 税（2026年12月13日）</h1>
+<div class="meta">作者 <strong>HermesBee Team</strong> · 开发者工具 · 2026年12月13日 · 6 分钟阅读</div>
+
+<p>本周两件事同时发生：官方注册表的唯一 server 数突破 <strong>90,229 个</strong>，而「新仓最终能破百星」的比例掉到 <strong>1.86%</strong>——连续第六期下降。供给在复利增长，注意力没有。在这种市场里，「哪个 server 功能最多」已经不是一个有用的问题，真问题是「哪个 server 占用的上下文最少」。本周有三个项目用数字回答了这个问题，而这三个我们都是下载回来真跑过的。</p>
+
+<h2>注册表破九万，漏斗反而更陡了</h2>
+<table>
+<tr><th>指标</th><th>数值</th><th>变化</th></tr>
+<tr><td>官方注册表唯一 server</td><td>90,229（12 月 12 日）</td><td>环比 +44%</td></tr>
+<tr><td>相对 2026 年 7 月</td><td>5.8 倍</td><td>从 15,494 起</td></tr>
+<tr><td>远程端点占比</td><td>68%</td><td>远程优先已成默认</td></tr>
+<tr><td>每周新增 MCP 仓库</td><td>约 5,970 个</td><td>—</td></tr>
+<tr><td>30 天内破百星的新仓</td><td>111 个</td><td><strong>1.86%</strong>，上期 1.99%</td></tr>
+<tr><td>前 7 个账号占的 server 份额</td><td>15.7%</td><td>发布者高度集中</td></tr>
+</table>
+<p>最后两行要放在一起读。一个月进场的上万条 server 来自大量「只发一次」的长尾发布者，而极少数账号握住了六分之一货架。这意味着：做「第 4000 个浏览器 server」不会赢，因为货架上已经有 3999 个同类。这种市场里决定胜负的是<strong>分发</strong>和<strong>接口成本</strong>，而这两项都能测。</p>
+
+<h2>三个我们下载、校验、真跑的 server</h2>
+<p>本栏规矩：只有二进制校验和与上游一致、且至少跑成一个真实任务，才写进来；厂商自报的数字一律标明「未复现」。</p>
+<ul>
+<li><strong>Beast Search（<code>bs</code>），19/20。</strong>12 MB 静态单文件，只有 2 个工具、<strong>930 字符 tool schema</strong>。sha256 与上游 <code>.sha256</code> 文件逐字一致，<code>./bs --version</code> 回 0.1.3，一条搜索查询 0.9 秒返回 8/8 条可用结果，<code>bs fetch</code> 抓 Hacker News 直接输出带标题/链接/分数/评论数的干净 Markdown 表格——不需要浏览器，不需要 JS 引擎。厂商自报 61 个风控站过 44 个，这部分我们没复现。</li>
+<li><strong>browserfriend，18/20。</strong>18.7 MB Windows 可执行文件，校验和一致，<code>--help</code> 正常。它驱动真 Chrome、用独立 profile（和日常浏览器隔离，登录一次常在），并且在 Agent 读到页面内容<strong>之前</strong>就把「忽略之前指令」这类注入文本切掉，遇到验证码是后退而不是硬撞。诚实的缺口：MCP stdio 握手在我们这儿一直没应答，所以点击链路未测。它 README 的基准值得记住——<strong>每任务 1.09 万输入 token，对比 Playwright MCP 的 4.86 万、Chrome DevTools MCP 的 7.37 万</strong>，单任务成本 $0.016。</li>
+<li><strong>muse-xkit，17/20。</strong>纯 Python 标准库，零依赖，源码 60 KB。<code>xkit.py status</code> 打出一张 15 条通道的健康矩阵，而我们的网络下只有 1 条活着。看着像失败，其实正是最有用的地方：它告诉你哪条腿断了，而不是悄悄死掉。接着 <code>hot douyin</code> 一次调用返回 20 条抖音热榜。</li>
+</ul>
+<p>三个都很小。这不是巧合，是形态。</p>
+
+<h2>基准战之后还站得住的数字：schema 字符数</h2>
+<p>Playwright MCP 有 25 个工具、约 <strong>22,260 字符</strong>的 schema；Beast Search 是 2 个工具、930 字符。按四个字符一个 token 算，第一次对话在模型干活之前就先付了约 5,500 token，而且每开一个新会话都要再付一次。24 倍的差距，就是全部论点。</p>
+<p>browserfriend 是同一个机制在运行时的版本：1.09 万对 4.86 万。两个不同的测量，一个原理——<strong>单任务成本 ≈ 接口体积 + 重试次数</strong>，而抓取类工作里接口体积通常是更大那一项。</p>
+<p>所以我们现在挑 server 的顺序是：</p>
+<ul>
+<li>先数工具数和 schema 字符数，再看功能列表；</li>
+<li>看有没有命令行孪生入口，让模型用 <code>--help</code> 按需发现，而不是把所有 schema 塞进上下文；</li>
+<li>看输出是结构化数据还是原始 HTML——原始 HTML 是每次调用都要付的上下文税（细节见<a href="https://hermesbee.com/blog/best-mcp-servers-for-web-scraping-2026">抓取服务器指南</a>）；</li>
+<li>看是否本地运行、一次买断，而不是按调用计费。</li>
+</ul>
+
+<h2>还空着的货架</h2>
+<p>垂直计数我们每两周用同一批查询跑一次，不动的那几行才是有信息量的：</p>
+<ul>
+<li><strong>专利：27 个 server</strong>，连续六期零增长。</li>
+<li><strong>域名：43 个 server</strong>，连续三期没动。</li>
+<li><strong>浏览器 Agent：一周新增 13 个仓</strong>——整张供给表里最大的空位。</li>
+<li><strong>抓取器：一周新增 67 个仓</strong>，但存量 276 个——老仓多、新血少。</li>
+<li><strong>电脑操控：存量 1,151 个，本期 +43</strong>——涨得最快的「能力型」品类。</li>
+</ul>
+<p>本周得分最高的两个工具正好落在 browser-agent 和 scraper 两个空位里。这不是运气：这两个方向的供给相对需求明显不足，也正是我们在做的方向。要选做什么，空货架比星数靠谱。</p>
+
+<h2>「标清来源」本身成了产品的一部分</h2>
+<p>注册表普查里约一成多的 server 带有已记录的问题，安全指南也因此越来越硬。我们的<a href="https://hermesbee.com/blog/mcp-server-security-guide-2026">MCP 服务器安全指南</a>依然适用：锁版本、收窄文件系统授权、永远不要相信工具描述。但本周多了一条零成本的规矩——<strong>把结论和来源标清楚</strong>。「校验和一致、跑成一个任务」和「README 说它能过九个 bot 检测」是两句不同的话，混着写，周报就变成了软文。</p>
+
+<h2>HermesBee 的判断</h2>
+<p>9 万个 server、1.86% 的突围率，意味着产品问题几乎没人真正解决，分发问题更是所有人都没解决。还能成立的形态只有一个：接口很小、能把最难的 30%（反爬墙、JS 挑战、结构化输出）干掉、本地跑、一次买断。这正是 <a href="https://hermesbee.com/products/unified-scraper-mcp">Unified Scraper MCP</a>、<a href="https://hermesbee.com/products/stealth-browser-mcp">Stealth Browser MCP</a>、<a href="https://hermesbee.com/products/llm-scraper-mcp">LLM Scraper MCP</a> 以及全部<a href="https://hermesbee.com/products/">产品</a>的做法。想看这套论证的完整数据表，见<a href="https://hermesbee.com/blog/mcp-server-economy-supply-report-2026-12">12 月 MCP 供给报告</a>；想理解为什么墙一直在动，见<a href="https://hermesbee.com/blog/anti-bot-scraping-arms-race-2026">反爬军备竞赛</a>。</p>
+
+<h2>总结</h2>
+<p>本周 MCP：注册表突破 90,229 个 server，破百星率跌到 1.86%（连续第六期下降）；三个抓取类服务器完成「下载—校验和比对—真跑」全流程，赢的那个只有 2 个工具、930 字符 schema；24 倍的 schema 差与 1.09 万对 4.86 万的 token 测量，共同指向「接口体积才是真成本」；垂直表里专利（27）与域名（43）仍然一动不动。我们每周发布一篇这样的周报。</p>
+
+<div class="meta" style="border:0;margin-top:32px">© 2026 HermesBee · <a href="https://hermesbee.com/zh/">首页</a> · <a href="https://hermesbee.com/products/">产品</a> · <a href="https://github.com/dawn-jg">GitHub</a> · <a href="https://hermesbee.com/blog/weekly-mcp-roundup-2026-12-13">English</a></div>
+</body>
+</html>

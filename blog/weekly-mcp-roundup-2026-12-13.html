@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly MCP Roundup: Three Scraping Servers Benchmarked, 90,229 Registered (Dec 13, 2026) | HermesBee</title>
+<meta name="description" content="Weekly MCP roundup (Dec 13, 2026): three scraping servers tested on real binaries, a 930 vs 22,260 character schema gap, 10.9k vs 48.6k tokens per task, and a registry at 90,229 servers.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hermesbee.com/blog/weekly-mcp-roundup-2026-12-13">
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.75;color:#1a1a2e;background:#f8fafc}
+a{color:#6366f1}h1{font-size:1.9rem;line-height:1.3}h2{margin-top:36px;font-size:1.3rem}
+.meta{color:#64748b;font-size:.9rem;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:24px}
+code{background:#eef2ff;padding:2px 6px;border-radius:4px;font-size:.9em}
+table{border-collapse:collapse;width:100%;margin:16px 0}th,td{border:1px solid #e2e8f0;padding:8px 12px;text-align:left;font-size:.95rem}
+th{background:#eef2ff}.back{color:#64748b;text-decoration:none;font-size:.9rem}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Weekly MCP Roundup: Three Scraping Servers Benchmarked, 90,229 Registered (Dec 13, 2026)",
+  "datePublished": "2026-12-13",
+  "author": {"@type": "Organization", "name": "HermesBee Team"},
+  "publisher": {"@type": "Organization", "name": "HermesBee", "url": "https://hermesbee.com"}
+}
+</script>
+<link rel="alternate" hreflang="en" href="https://hermesbee.com/blog/weekly-mcp-roundup-2026-12-13">
+<link rel="alternate" hreflang="zh" href="https://hermesbee.com/zh/blog/weekly-mcp-roundup-2026-12-13">
+<link rel="alternate" hreflang="x-default" href="https://hermesbee.com/blog/weekly-mcp-roundup-2026-12-13">
+</head>
+<body>
+<a class="back" href="https://hermesbee.com/">← HermesBee Home</a>
+<h1>Weekly MCP Roundup: Three Scraping Servers Benchmarked, 90,229 Registered (Dec 13, 2026)</h1>
+<div class="meta">By <strong>HermesBee Team</strong> · Developer Tools · December 13, 2026 · 6 min read</div>
+
+<p>Two facts define this week. The public MCP registry crossed <strong>90,229 unique servers</strong>, and the share of new repos that ever reach 100 stars fell to <strong>1.86%</strong> — the sixth consecutive decline. Supply is compounding; attention is not. In that environment the useful question is no longer "which server has the most features" but "which server costs the least to keep in context". Three projects this week answered that question with numbers, and we downloaded all three and ran them.</p>
+
+<h2>The registry passed 90,000, and the funnel got sharper</h2>
+<table>
+<tr><th>Metric</th><th>Value</th><th>Change</th></tr>
+<tr><td>Unique servers in the official registry</td><td>90,229 (Dec 12)</td><td>+44% month over month</td></tr>
+<tr><td>Since July 2026</td><td>5.8×</td><td>from 15,494</td></tr>
+<tr><td>Remote endpoints</td><td>68%</td><td>remote-first is the default</td></tr>
+<tr><td>New MCP repos per week</td><td>~5,970</td><td>—</td></tr>
+<tr><td>New repos that clear 100 stars in 30 days</td><td>111</td><td><strong>1.86%</strong>, down from 1.99%</td></tr>
+<tr><td>Share of servers from the top 7 accounts</td><td>15.7%</td><td>publishers are concentrated</td></tr>
+</table>
+<p>Read those last two rows together. Ten thousand servers a month arrive from a long tail of one-off publishers, while a handful of accounts hold a sixth of the shelf space. That is not a market where the 4,000th browser server wins on being the 4,000th browser server. It is a market where <em>distribution</em> and <em>interface cost</em> decide, and both are measurable.</p>
+
+<h2>Three servers we downloaded, hashed, and ran</h2>
+<p>Our rule for this column: a tool gets written up only after its binary matches the upstream checksum and at least one real job completes. Anything the vendor self-reports is labeled as such.</p>
+<ul>
+<li><strong>Beast Search (<code>bs</code>), 19/20.</strong> A 12 MB static binary with two tools and <strong>930 characters of tool schema</strong>. Its sha256 matched the upstream <code>.sha256</code> file byte for byte, <code>./bs --version</code> returned 0.1.3, a search query returned 8/8 usable results in 0.9 s, and <code>bs fetch</code> on Hacker News produced a clean Markdown table with titles, links, points and comment counts — no browser, no JS engine. The vendor claims 44 of 61 anti-bot targets pass; that part we did not reproduce.</li>
+<li><strong>browserfriend, 18/20.</strong> An 18.7 MB Windows executable, checksum matched, <code>--help</code> clean. It drives a real Chrome with an isolated profile, strips prompt-injection text out of page content before the agent reads it, and backs off on captcha instead of hammering. The honest gap: the MCP stdio handshake never answered our probe, so the click-path is untested here. Its README benchmark — <strong>10.9k input tokens per task versus 48.6k for Playwright MCP and 73.7k for Chrome DevTools MCP</strong>, at $0.016 per task — is the number worth remembering.</li>
+<li><strong>muse-xkit, 17/20.</strong> Pure Python standard library, no dependencies, 60 KB of source. <code>xkit.py status</code> printed a 15-channel health matrix, and on our network exactly one channel was alive. That sounds like a failure and is actually the feature: it tells you which leg is broken instead of dying silently. <code>hot douyin</code> then returned 20 trending items in one call.</li>
+</ul>
+<p>All three are small. That is the pattern, not a coincidence.</p>
+
+<h2>The number that survives the benchmark war: schema characters</h2>
+<p>Playwright MCP ships 25 tools and roughly <strong>22,260 characters</strong> of schema. Beast Search ships two tools and 930. At four characters per token, the first conversation with Playwright pays about 5,500 tokens before the model does anything at all — and pays it again in every session that loads the server. The 24× ratio is the entire argument.</p>
+<p>browserfriend shows the same effect at runtime: 10.9k input tokens per completed task against 48.6k. Two different measurements, one mechanism. Cost per task is roughly <em>interface size plus retries</em>, and for scraping work the interface is usually the larger term.</p>
+<p>So the buying test we now run looks like this:</p>
+<ul>
+<li>Count the tools and the schema characters before you read the feature list.</li>
+<li>Check whether there is a CLI twin, so the model can discover a tool with <code>--help</code> instead of loading every schema.</li>
+<li>Check whether output is structure or raw HTML — raw HTML is a per-call context tax (<a href="https://hermesbee.com/blog/best-mcp-servers-for-web-scraping-2026">our scraping server guide</a> covers this in detail).</li>
+<li>Check whether it runs locally and bills once, rather than metering every call.</li>
+</ul>
+
+<h2>Where the empty shelves still are</h2>
+<p>We count verticals every two weeks with the same queries. The flat lines are the interesting ones:</p>
+<ul>
+<li><strong>Patent: 27 servers</strong>, unchanged for six consecutive periods.</li>
+<li><strong>Domain: 43 servers</strong>, unchanged for three.</li>
+<li><strong>Browser agent: 13 new repos in seven days</strong> — the largest gap in the whole supply table.</li>
+<li><strong>Scraper: 67 new repos in seven days</strong>, against 276 total, meaning an old stock with very little new blood.</li>
+<li><strong>Computer use: 1,151 total, +43 this period</strong> — the fastest-growing capability category.</li>
+</ul>
+<p>The two highest-scoring tools we tested this week landed in browser-agent and scraper. That is not luck; both verticals are under-built relative to demand, and both are what we ship against. If you are choosing what to build, the empty shelf is a better signal than the star count.</p>
+
+<h2>Evidence discipline is now part of the product</h2>
+<p>Twelve percent of the servers in the registry census carry documented problems, and the security guidance landscape has hardened accordingly. Our <a href="https://hermesbee.com/blog/mcp-server-security-guide-2026">MCP security guide</a> still applies: pin versions, scope filesystem access, never trust a tool description. But this week added a lighter rule that costs nothing — <em>label your claims</em>. "Checksum matched, one job completed" and "the README says it passes nine bot detectors" are different sentences, and mixing them is how a roundup becomes marketing.</p>
+
+<h2>HermesBee's take</h2>
+<p>A registry at 90,229 servers with a 1.86% breakout rate means the product problem is solved for almost nobody and the distribution problem is solved for nobody at all. What still works is a narrow server that does the hard 30% — anti-bot walls, JS challenges, structured output — inside a small interface, running locally, bought once. That is the shape of <a href="https://hermesbee.com/products/unified-scraper-mcp">Unified Scraper MCP</a>, <a href="https://hermesbee.com/products/stealth-browser-mcp">Stealth Browser MCP</a>, <a href="https://hermesbee.com/products/llm-scraper-mcp">LLM Scraper MCP</a> and the rest of the <a href="https://hermesbee.com/products/">catalog</a>. If you want the longer version of this argument, the <a href="https://hermesbee.com/blog/mcp-server-economy-supply-report-2026-12">December supply report</a> has the tables, and the <a href="https://hermesbee.com/blog/anti-bot-scraping-arms-race-2026">anti-bot arms race piece</a> explains why the walls keep moving.</p>
+
+<h2>Summary</h2>
+<p>This week in MCP: the registry passed 90,229 servers while the 100-star breakout rate fell to 1.86%, a sixth straight decline; three scraping servers were downloaded, checksum-verified and run, with the winner using two tools and 930 characters of schema; a 24× schema gap and a 10.9k-versus-48.6k token measurement that both point at interface size as the real cost driver; and a vertical table where patent (27) and domain (43) still have not moved. We publish a roundup like this every week.</p>
+
+<div class="meta" style="border:0;margin-top:32px">© 2026 HermesBee · <a href="https://hermesbee.com/">Home</a> · <a href="https://hermesbee.com/products/">Products</a> · <a href="https://github.com/dawn-jg">GitHub</a> · <a href="https://hermesbee.com/zh/blog/weekly-mcp-roundup-2026-12-13">中文版</a></div>
+</body>
+</html>
