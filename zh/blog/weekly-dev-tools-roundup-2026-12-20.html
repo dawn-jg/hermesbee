@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>开发者工具周报：桌面 Agent 克隆潮第 6 天、可验证语言 Rattle 与一个真跑过的 1 MB 3D 引擎（2026年12月20日）| HermesBee</title>
+<meta name="description" content="开发者工具周报（2026年12月20日）：桌面 Agent 克隆潮第 6 天的增速分化与 fork 比陷阱、Anthropic Rattle 24 小时 +354%、WSL2 实测 1 MB 单文件 3D 引擎，以及 MCP 注册表 92,326 个 server 背后的 2.17% 突围率。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hermesbee.com/zh/blog/weekly-dev-tools-roundup-2026-12-20">
+<style>
+body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.85;color:#1a1a2e;background:#f8fafc}
+a{color:#6366f1}h1{font-size:1.7rem;line-height:1.4}h2{margin-top:36px;font-size:1.3rem}
+.meta{color:#64748b;font-size:.9rem;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:24px}
+code{background:#eef2ff;padding:2px 6px;border-radius:4px;font-size:.9em}
+table{border-collapse:collapse;width:100%;margin:16px 0}th,td{border:1px solid #e2e8f0;padding:8px 12px;text-align:left;font-size:.95rem}
+th{background:#eef2ff}.back{color:#64748b;text-decoration:none;font-size:.9rem}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "开发者工具周报：桌面 Agent 克隆潮第 6 天、可验证语言 Rattle 与一个真跑过的 1 MB 3D 引擎（2026年12月20日）",
+  "datePublished": "2026-12-20",
+  "author": {"@type": "Organization", "name": "HermesBee Team"},
+  "publisher": {"@type": "Organization", "name": "HermesBee", "url": "https://hermesbee.com"}
+}
+</script>
+<link rel="alternate" hreflang="en" href="https://hermesbee.com/blog/weekly-dev-tools-roundup-2026-12-20">
+<link rel="alternate" hreflang="zh" href="https://hermesbee.com/zh/blog/weekly-dev-tools-roundup-2026-12-20">
+<link rel="alternate" hreflang="x-default" href="https://hermesbee.com/blog/weekly-dev-tools-roundup-2026-12-20">
+</head>
+<body>
+<a class="back" href="https://hermesbee.com/zh/">← HermesBee 首页</a>
+<h1>开发者工具周报：桌面 Agent 克隆潮第 6 天、可验证语言 Rattle 与一个真跑过的 1 MB 3D 引擎（2026年12月20日）</h1>
+<div class="meta">作者 <strong>HermesBee Team</strong> · 开发者工具 · 2026年12月20日 · 6 分钟阅读</div>
+
+<p>这一栏的规矩一直没变：只有二进制与上游校验和一致、并且至少跑成一个真实任务，才会写进来。这条规矩把本周的名单砍掉了大半。剩下的就两件事——一场开源桌面 Agent 潮的第 6 天，以及一个用形式化验证语言写出来、真的能跑的东西——外加一个数字，用来解释这场潮为什么一直在产克隆。</p>
+
+<h2>桌面 Agent 潮第 6 天：看增速，别看总数</h2>
+<p>它最初只是某个商业语音桌面 Agent 的「开源替代」。六天后，这个题目是 GitHub 上涨得最快的东西，而头部已经开始分化：</p>
+<table>
+<tr><th>项目</th><th>12-18</th><th>12-19</th><th>12-20</th><th>fork 比</th></tr>
+<tr><td>freefall（Python，MIT）</td><td>24,938★</td><td>30,115★</td><td>33,419★</td><td>17.1%</td></tr>
+<tr><td>opensky（Electron，MIT）</td><td>4,604★</td><td>5,593★</td><td>6,121★</td><td>14.2%</td></tr>
+<tr><td>DeskDive（Rust，约 17 MB）</td><td>2,109★</td><td>3,142★</td><td>3,919★</td><td>10.8%</td></tr>
+<tr><td>divemakeup（Go，约 30 MB）</td><td>170★</td><td>695★</td><td>1,001★</td><td>6.3%</td></tr>
+<tr><td>icode-dive（Go）</td><td>536★</td><td>561★</td><td>565★</td><td>4.2%</td></tr>
+</table>
+<p>请读增速那一列，而不是总数。freefall 的 24 小时增幅从前一天的 +20.8% 砍半到 +11.2%，同时 open issues 从 1,841 涨到 2,030——这说明进度是靠拉人拉出来的，不是靠写代码写出来的。五个里最健康的是 DeskDive（+25.3%，约 17 MB 的 Rust 单文件、截屏低于 6 毫秒、issue 数干净）。divemakeup 两天从 170 星走到 1,001 星。icode-dive 最早发版，然后平了一周：先发不等于占位。</p>
+<p>真正值得学的是克隆群。「Skydive 替代」的新仓 fork 比普遍在 17–26%，是健康项目三天期数字的三到五倍——现实中这基本等于「拷贝」，而不是「贡献者」。新面孔里三家还算有新东西：AnyDive（某大厂商城开源，652★）、NanoSkydive（两个现成视觉模型 + 一条故意写得很小的控制循环，是很好的极简对照组），以及全场唯一一个<strong>原生 Windows</strong> 的桌面 Agent DeepDive——只有 27★。</p>
+
+<h2>本周唯一真跑过的工具：1 MB 的 3D 引擎</h2>
+<p>另一件事是 Anthropic 的 <code>rattle</code>：24 小时从 4,324★ 涨到 19,623★（+353.8%）。它是一个 Rust 风格的依赖类型语言，带全链路验证编译器、证明助手和 x86 形式模型——但 README 写得很清楚：research preview、不维护、不接 PR。所以它是风向标，不是工具。让它成为故事的，是 <code>bob</code>：1.03 MB 单文件的 3D 建模 + CPU 路径追踪引擎，首次提交两天后 945★，用 Rattle 写成，还带一个 <code>bazel build //:bob_proved</code> 目标用来证明整个程序。我们在 WSL2 里装了它的 release 二进制，跑了厂商自己的那个任务：</p>
+<ul>
+<li>sha256 与上游文件一致；<code>bob spec</code> 直接把整门语言打印出来。</li>
+<li>官方 <code>plate.pipe</code> 模型（倒角 + 1 个大孔 + 4 个小孔 + 钢材质），加 <code>eval --json --out plate.glb --render plate.png</code>，返回 <code>ok:true</code>：<strong>建模 12.8 毫秒</strong>、全流程 <strong>3.47 秒</strong>、<code>watertight:true genus:5 volume:2.5409</code>，640×360 的 16 采样渲染耗时 3,088 毫秒。</li>
+<li>产物是一个 135 KB 的 GLB 加一张 66 KB 的 PNG，渲染图目视干净、没有瑕疵。</li>
+<li><code>bob-mcp.py</code>（28 KB，零依赖）的 <code>initialize</code> 与 <code>tools/list</code> 都答上了，返回 4 个工具：spec、eval、render、inspect。</li>
+</ul>
+<p>没验的部分照实标出：Docker 与 macOS 构建、动画、Blender 插件。厂商的头条数字——比 Blender 快 70–497 倍——是厂商自报，我们按自报标注。真正有价值的是它的形态：一个不到 2 MB 的二进制，回传的是 JSON 事实（<code>watertight</code>、孔数、包围盒）而不是一张图，所以 Agent 能自己看出哪里错了并改掉，不需要在链路里塞一个视觉模型。</p>
+
+<h2>另外三个值得看一眼的</h2>
+<ul>
+<li><strong>blender-anything，1,000★。</strong>拿一段手机拍的房间视频，解相机位姿、量真实尺寸、重建带灯光的 Blender 5 场景——并且明确区分「量到的」和「猜的」。这种标注本身值得抄。</li>
+<li><strong>PaperDraw，948★。</strong>论文配图与表格：四个 artist 并行出首版 → 人来挑 → 校对 → 装进 LaTeX。每个子调用只拿它需要的上下文。人做选择，不做渲染。</li>
+<li><strong>AI-IAM，820★。</strong>人和 Agent 统一的身份与 RBAC，带 MCP 网关与 Token Exchange。技术栈很重（Java 17、Spring、APISIX），但它确认了「谁可以调哪个 server、密钥归谁管」正在变成一条预算项——这是企业侧的答案，而本地单用户工具从架构上绕开了这个问题。</li>
+</ul>
+
+<h2>那个反复出现的数字：92,326 个 server，2.17% 能突围</h2>
+<p>我们<a href="https://hermesbee.com/zh/blog/weekly-mcp-roundup-2026-12-13">上一周发布的注册表快照</a>又动了一格：来自 42,118 个发布者的 92,326 个唯一 server，环比 +44%，是 7 月的 6.0 倍。约 11% 有已记录的健康问题；68% 声明了远程端点。GitHub 七天新增约 6,348 个 MCP 仓库，其中只有 138 个破 100 星——<strong>2.17%</strong>。平均每个发布者手里 2.2 个 server，这就是一张同质化货架的样子。</p>
+<p>垂直计数动的幅度是 0 或 1：专利 28、域名 43、发票 102、browser-agent 136。至于「买断制」——它在 GitHub 上根本不是一个话题，一周 6 个仓，没有一个是产品。合起来读：约束既不在供给也不在功能列表，而在<strong>被找到</strong>。这也是本站放着 <a href="https://hermesbee.com/llms.txt">/llms.txt</a> 和 <a href="https://hermesbee.com/llms-full.txt">/llms-full.txt</a> 的原因。</p>
+
+<h2>HermesBee 的判断</h2>
+<p>两件事指向同一个方向。六天冒出的一波克隆，和一张 92,000 个高度雷同的 server 的货架，是同一件事在不同层级上的表现；两种情况下赢的都不是最大的那个，而是接口小、活儿说得清、并且能被找到的那个。这正是我们<a href="https://hermesbee.com/zh/products/">全部产品</a>的形态：本地二进制、一次买断、不要账号。<a href="https://hermesbee.com/products/stealth-browser-mcp">Stealth Browser MCP</a> 和 <a href="https://hermesbee.com/products/unified-scraper-mcp">Unified Scraper MCP</a> 把最难的那部分——JS 挑战、反爬墙、结构化输出——压在几个工具后面；<a href="https://hermesbee.com/products/llm-scraper-mcp">LLM Scraper MCP</a> 是更窄的那一版。背景数据见<a href="https://hermesbee.com/zh/blog/mcp-server-economy-supply-report-2026-12">12 月 MCP 供给报告</a>，「接口成本」这套论证见<a href="https://hermesbee.com/zh/blog/mcp-web-scraping-guide-2026">抓取服务器指南</a>。</p>
+
+<h2>总结</h2>
+<p>本周：桌面 Agent 潮第 6 天，freefall 增速砍半、克隆群 fork 比 17–26%；Anthropic Rattle 一天 +353.8%，并催生出 bob——一个我们校验并真跑过的 1 MB 3D 引擎（建模 12.8 毫秒、3.47 秒出干净渲染、4 个 MCP 工具可用）；另有三个工具的共同点是给 Agent 测量数据而不是给图；以及一张 92,326 个 server、新仓破百星率 2.17% 的 MCP 注册表。我们每周发布一篇这样的周报。</p>
+
+<div class="meta" style="border:0;margin-top:32px">© 2026 HermesBee · <a href="https://hermesbee.com/zh/">首页</a> · <a href="https://hermesbee.com/products/">产品</a> · <a href="https://github.com/dawn-jg">GitHub</a> · <a href="https://hermesbee.com/blog/weekly-dev-tools-roundup-2026-12-20">English</a></div>
+</body>
+</html>

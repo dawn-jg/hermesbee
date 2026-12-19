@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Dev Tools Roundup: A Desktop-Agent Wave, a Verified Language and a 1 MB 3D Engine (Dec 20, 2026) | HermesBee</title>
+<meta name="description" content="Weekly dev tools roundup (Dec 20, 2026): day six of the desktop-agent clone wave, Anthropic's Rattle at +354%, and a 1 MB 3D engine we ran in WSL2.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hermesbee.com/blog/weekly-dev-tools-roundup-2026-12-20">
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.75;color:#1a1a2e;background:#f8fafc}
+a{color:#6366f1}h1{font-size:1.9rem;line-height:1.3}h2{margin-top:36px;font-size:1.3rem}
+.meta{color:#64748b;font-size:.9rem;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:24px}
+code{background:#eef2ff;padding:2px 6px;border-radius:4px;font-size:.9em}
+table{border-collapse:collapse;width:100%;margin:16px 0}th,td{border:1px solid #e2e8f0;padding:8px 12px;text-align:left;font-size:.95rem}
+th{background:#eef2ff}.back{color:#64748b;text-decoration:none;font-size:.9rem}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Weekly Dev Tools Roundup: A Desktop-Agent Wave, a Verified Language and a 1 MB 3D Engine (Dec 20, 2026)",
+  "datePublished": "2026-12-20",
+  "author": {"@type": "Organization", "name": "HermesBee Team"},
+  "publisher": {"@type": "Organization", "name": "HermesBee", "url": "https://hermesbee.com"}
+}
+</script>
+<link rel="alternate" hreflang="en" href="https://hermesbee.com/blog/weekly-dev-tools-roundup-2026-12-20">
+<link rel="alternate" hreflang="zh" href="https://hermesbee.com/zh/blog/weekly-dev-tools-roundup-2026-12-20">
+<link rel="alternate" hreflang="x-default" href="https://hermesbee.com/blog/weekly-dev-tools-roundup-2026-12-20">
+</head>
+<body>
+<a class="back" href="https://hermesbee.com/">← HermesBee Home</a>
+<h1>Weekly Dev Tools Roundup: A Desktop-Agent Wave, a Verified Language and a 1 MB 3D Engine (Dec 20, 2026)</h1>
+<div class="meta">By <strong>HermesBee Team</strong> · Developer Tools · December 20, 2026 · 6 min read</div>
+
+<p>Our rule for this column has not changed: a tool gets written up only after its binary matches the upstream checksum and at least one real job completes. That rule cut this week's list hard. What survived is two stories — day six of an open-source desktop-agent wave, and the first working artifact from a formally verified language — plus one number that explains why the wave keeps producing clones.</p>
+
+<h2>Six days into the desktop-agent wave</h2>
+<p>It started as \"an open-source alternative\" to a commercial voice-driven desktop agent. Six days later the topic is the fastest-growing thing on GitHub, and the head is starting to split:</p>
+<table>
+<tr><th>Project</th><th>Dec 18</th><th>Dec 19</th><th>Dec 20</th><th>Fork ratio</th></tr>
+<tr><td>freefall (Python, MIT)</td><td>24,938★</td><td>30,115★</td><td>33,419★</td><td>17.1%</td></tr>
+<tr><td>opensky (Electron, MIT)</td><td>4,604★</td><td>5,593★</td><td>6,121★</td><td>14.2%</td></tr>
+<tr><td>DeskDive (Rust, ~17 MB)</td><td>2,109★</td><td>3,142★</td><td>3,919★</td><td>10.8%</td></tr>
+<tr><td>divemakeup (Go, ~30 MB)</td><td>170★</td><td>695★</td><td>1,001★</td><td>6.3%</td></tr>
+<tr><td>icode-dive (Go)</td><td>536★</td><td>561★</td><td>565★</td><td>4.2%</td></tr>
+</table>
+<p>Read the growth column, not the totals. freefall's 24-hour gain halved from +20.8% to +11.2% while its open issues went from 1,841 to 2,030 — that is a project being pulled faster than it is being engineered. DeskDive is the healthiest of the five (+25.3%, a ~17 MB Rust binary with sub-6 ms screen capture and a clean issue count). divemakeup went from 170 stars to 1,001 in two days. icode-dive shipped first and then went flat for a week: shipping early is not the same as holding the position.</p>
+<p>The clone group is the part worth learning from. New Skydive-alternative repos carry fork ratios of 17–26% — three to five times what a healthy project shows at three days old — which in practice means copies, not contributors. Three genuinely new entrants stood out: AnyDive (a large marketplace vendor's take, 652★), NanoSkydive (two off-the-shelf vision models plus a deliberately tiny control loop — a useful minimal baseline), and DeepDive at 27★, the only <em>native Windows</em> desktop agent we could find in the whole wave.</p>
+
+<h2>The one tool we actually ran: a 1 MB 3D engine</h2>
+<p>The other story is Anthropic's <code>rattle</code>, which went from 4,324 to 19,623 stars in 24 hours (+353.8%). It is a Rust-style dependently-typed language with a verified compiler, a proof assistant and a formal model of x86 — and its README says research preview, not maintained, no pull requests accepted. So it is a weather vane, not a tool. What makes it a story is <code>bob</code>: a 1.03 MB single-file 3D modeling and CPU path-tracing engine, 945★ two days after its first commit, written in Rattle, with a <code>bazel build //:bob_proved</code> target that proves the program. We installed the release binary in WSL2 and ran the vendor's own job:</p>
+<ul>
+<li>sha256 matched the upstream file; <code>bob spec</code> printed the entire language.</li>
+<li>The official <code>plate.pipe</code> model (chamfer, one large hole, four small, steel material) with <code>eval --json --out plate.glb --render plate.png</code> returned <code>ok:true</code>: <strong>12.8 ms</strong> to model, <strong>3.47 s</strong> end to end, <code>watertight:true genus:5 volume:2.5409</code>, and a 640×360 render at 16 samples taking 3,088 ms.</li>
+<li>Output was a 135 KB GLB and a 66 KB PNG; rendered on screen it is clean, no artifacts.</li>
+<li><code>bob-mcp.py</code> (28 KB, zero dependencies) answered <code>initialize</code> and <code>tools/list</code> with four tools: spec, eval, render, inspect.</li>
+</ul>
+<p>Not verified here: Docker and macOS builds, animation, the Blender add-on. The vendor's headline benchmark — 70–497× faster than Blender — is a vendor claim and we label it as one. The part that matters is the shape: a sub-2 MB binary that returns JSON facts (<code>watertight</code>, genus, bounding box) instead of an image, so an agent can see its own mistake and fix it without a vision model in the loop.</p>
+
+<h2>Three more worth a look</h2>
+<ul>
+<li><strong>blender-anything, 1,000★.</strong> Takes a phone video of a room, solves camera pose, measures real dimensions, rebuilds a lit Blender 5 scene — and explicitly separates what it measured from what it guessed. Worth stealing: that labeling.</li>
+<li><strong>PaperDraw, 948★.</strong> Paper figures and tables: four parallel \"artists\" produce a first draft, a human picks, then it proofreads and installs into LaTeX. Each sub-call gets only the context it needs. Human as chooser, not as renderer.</li>
+<li><strong>AI-IAM, 820★.</strong> Identity and RBAC for humans plus agents, with an MCP gateway and token exchange. Heavy (Java 17, Spring, APISIX), but it confirms that \"who may call which server, and who holds the key\" is becoming a budget line — the enterprise answer to a problem local single-user tools avoid by construction.</li>
+</ul>
+
+<h2>The number that keeps repeating: 92,326 servers, 2.17% break out</h2>
+<p>The <a href="https://hermesbee.com/blog/weekly-mcp-roundup-2026-12-13">registry snapshot we published last week</a> has moved again: 92,326 unique servers from 42,118 publishers, up 44% month over month and 6.0× since July. Eleven percent carry documented health problems; 68% declare a remote endpoint. GitHub added roughly 6,348 new MCP repositories in seven days, and 138 of them cleared 100 stars — <strong>2.17%</strong>. An average publisher holds 2.2 servers, which is what a homogeneous shelf looks like.</p>
+<p>The vertical counts moved by zero or one: patent 28, domain 43, invoice 102, browser-agent 136. And \"one-time purchase\" is not a topic on GitHub at all — six repositories in a week, none of them a product. Read together: supply is not the constraint and neither is the feature list; <em>being found</em> is. That is also why <a href="https://hermesbee.com/llms.txt">/llms.txt</a> and <a href="https://hermesbee.com/llms-full.txt">/llms-full.txt</a> exist on this site.</p>
+
+<h2>HermesBee's take</h2>
+<p>Both stories point the same way. A six-day wave of clones and a registry of 92,000 near-identical servers are the same event at different layers, and in both cases the winners are not the biggest — they are the ones with a small interface, a clear job, and a way to be discovered. That is the shape of everything in our <a href="https://hermesbee.com/products/">catalog</a>: a local binary, one price, no account. <a href="https://hermesbee.com/products/stealth-browser-mcp">Stealth Browser MCP</a> and <a href="https://hermesbee.com/products/unified-scraper-mcp">Unified Scraper MCP</a> do the hard part — JS challenges, anti-bot walls, structured output — behind a handful of tools; <a href="https://hermesbee.com/products/llm-scraper-mcp">LLM Scraper MCP</a> is the narrow version. For the background, our <a href="https://hermesbee.com/blog/mcp-server-economy-supply-report-2026-12">December supply report</a> has the tables and the <a href="https://hermesbee.com/blog/best-mcp-servers-for-web-scraping-2026">scraping server guide</a> explains the interface-cost argument.</p>
+
+<h2>Summary</h2>
+<p>This week: day six of the desktop-agent wave, with freefall's growth halving and clone repos showing 17–26% fork ratios; Anthropic's Rattle up 353.8% in a day, spawning bob — a 1 MB 3D engine we hashed and ran in WSL2 (12.8 ms modeling, 3.47 s to a clean render, four MCP tools working); three more tools that hand agents measurements rather than pictures; and an MCP registry at 92,326 servers where 2.17% of new repos clear 100 stars. We publish a roundup like this every week.</p>
+
+<div class="meta" style="border:0;margin-top:32px">© 2026 HermesBee · <a href="https://hermesbee.com/">Home</a> · <a href="https://hermesbee.com/products/">Products</a> · <a href="https://github.com/dawn-jg">GitHub</a> · <a href="https://hermesbee.com/zh/blog/weekly-dev-tools-roundup-2026-12-20">中文版</a></div>
+</body>
+</html>
