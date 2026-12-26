@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly MCP Roundup: 106,913 Servers, a 1.98% Breakout Rate and a Farm on Top of the Topic (Dec 27, 2026) | HermesBee</title>
+<meta name="description" content="Weekly MCP roundup (Dec 27, 2026): the registry passed 106,913 servers, only 1.98% of new repos clear 100 stars, and a zero-fork farm holds the top slots.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hermesbee.com/blog/weekly-mcp-roundup-2026-12-27">
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.75;color:#1a1a2e;background:#f8fafc}
+a{color:#6366f1}h1{font-size:1.9rem;line-height:1.3}h2{margin-top:36px;font-size:1.3rem}
+.meta{color:#64748b;font-size:.9rem;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:24px}
+code{background:#eef2ff;padding:2px 6px;border-radius:4px;font-size:.9em}
+table{border-collapse:collapse;width:100%;margin:16px 0}th,td{border:1px solid #e2e8f0;padding:8px 12px;text-align:left;font-size:.95rem}
+th{background:#eef2ff}.back{color:#64748b;text-decoration:none;font-size:.9rem}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Weekly MCP Roundup: 106,913 Servers, a 1.98% Breakout Rate and a Farm on Top of the Topic (Dec 27, 2026)",
+  "datePublished": "2026-12-27",
+  "author": {"@type": "Organization", "name": "HermesBee Team"},
+  "publisher": {"@type": "Organization", "name": "HermesBee", "url": "https://hermesbee.com"}
+}
+</script>
+<link rel="alternate" hreflang="en" href="https://hermesbee.com/blog/weekly-mcp-roundup-2026-12-27">
+<link rel="alternate" hreflang="zh" href="https://hermesbee.com/zh/blog/weekly-mcp-roundup-2026-12-27">
+<link rel="alternate" hreflang="x-default" href="https://hermesbee.com/blog/weekly-mcp-roundup-2026-12-27">
+</head>
+<body>
+<a class="back" href="https://hermesbee.com/">← HermesBee Home</a>
+<h1>Weekly MCP Roundup: 106,913 Servers, a 1.98% Breakout Rate and a Farm on Top of the Topic (Dec 27, 2026)</h1>
+<div class="meta">By <strong>HermesBee Team</strong> · Developer Tools · December 27, 2026 · 6 min read</div>
+
+<p>Every Sunday we read two numbers: the registry census for MCP servers, and the GitHub topic counts for the week. They have been drifting apart for a month, and this week the gap widened again. Supply grew 15.8% in seven days. The share of new repositories that clear 100 stars fell below 2%. And the top five slots of <code>topic:mcp-server</code> were all created on the same day, all written in Rust, and all carrying a zero fork ratio.</p>
+
+<h2>The registry added 14,587 servers in seven days</h2>
+<table>
+<tr><th>Metric</th><th>Dec 19</th><th>Dec 26</th></tr>
+<tr><td>Unique servers in the registry</td><td>92,326</td><td>106,913</td></tr>
+<tr><td>Publishers</td><td>42,118</td><td>49,254</td></tr>
+<tr><td>Declare a remote endpoint</td><td>68%</td><td>71%</td></tr>
+<tr><td>New repos clearing 100★ (7 days)</td><td>2.17%</td><td>1.98%</td></tr>
+</table>
+<p>The census now counts 110,505 records mapping to 106,913 unique servers — 6.9× the July figure and up 42% month over month. Per publisher that is 2.17 servers, the arithmetic signature of a homogeneous shelf. Eleven percent (12,461 servers) carry a documented health problem; a third of endpoints already speak the 2026-07-28 protocol revision. Live probing reached 56,404 endpoints that answered, 1,430 that did not, and left 20,523 untested — a reminder that most published servers are not routinely exercised by anyone.</p>
+<p>On the GitHub side, 7,381 repositories were created under <code>topic:mcp</code> in seven days, and 146 of the wider pool cleared 100 stars. That is a 1.98% breakout rate, down from 2.07% the week before. Supply widens while the attention per repository narrows.</p>
+
+<h2>When the top of the topic is a farm</h2>
+<p>Look at the leaderboard for <code>topic:mcp-server</code> on any given day this week and you see five repositories between 373 and 384 stars: <code>mcp-inspector</code>, <code>mcp-hub</code>, <code>make-mcp</code>, <code>mcp-cli</code>, <code>playwright-mcp</code>. All five were created on December 22, all are Rust, all sit within 3% of each other on stars, and every one shows a 0% fork ratio. That is not five popular projects; it is one batch. The same week brought lookalike batches named after audio plug-ins for <code>topic:desktop-app</code>, a dozen Roblox script repos for <code>topic:automation</code>, and a family of <code>*-pojia</code> repos all stamped "v4.2.0, self-tested 100% pass". In today's full crawl, 50 repositories had 200+ stars and zero forks.</p>
+<p>Three tells, if you are scanning for yourself:</p>
+<ul>
+<li>A 0% fork ratio at 300+ stars. Healthy projects at that size carry 5–17%.</li>
+<li>Star counts identical within a few percent across a same-day batch.</li>
+<li>Names that repeat a flagship keyword — <code>mcp-hub</code>, <code>make-mcp</code>, <code>mcp-cli</code> — rather than describing a job.</li>
+</ul>
+<p>The practical consequence for anyone publishing: do not compete for the crowded keywords. <code>audit</code>, <code>compliance</code>, <code>local-first</code>, <code>patent</code> and <code>domain</code> have no farm sitting on them. Rust / Windows / debug-tool phrasing is the most contested and the least trustworthy shelf in the store right now.</p>
+
+<h2>Three servers worth opening this week</h2>
+<ul>
+<li><strong>blood-browser (1,826★, MIT).</strong> A 26 MB single-file headless browser with no Chromium inside, written in the new Blood language, exposing MCP plus a CDP endpoint and a WebDriver endpoint — so a Playwright script becomes one line: <code>chromium.connectOverCDP('http://127.0.0.1:9222')</code>. The Windows x64 release (v0.1.2) checksums clean locally. Read the fine print first: the Windows build is sequential CLI only; the MCP server, worker pool and saved scripts still require Unix process support. Two days old, ~100 open issues.</li>
+<li><strong>webxtract (956★).</strong> A 99 KB ML model that turns raw HTML into title, author, published date, body text and Markdown with zero runtime dependencies. We ran npm <code>webxtract@0.0.7</code> on Node v26.12.1 against a synthetic article: 15 fields plus confidence scores, nav/script/footer stripped, <code>article:published_time</code> read correctly. Use it as free pre-processing so a paid model only sees the body. Python build not released yet.</li>
+<li><strong>TerpPilot (555★, Apache-2.0).</strong> Windows voice-driven desktop control that deliberately does not take your mouse — you keep working, it presses buttons behind you, and it can hand a task off to another coding agent. The background-input approach is the trend of the month in computer-use; treat the project as early (47 open issues, 5 days old).</li>
+</ul>
+<p>Also on the short list: <strong>agentaudit</strong> (254★), a read-only audit of a repository's folder-open tasks, hooks and permissions before you clone it — its own study found 51 of 287 public repos with folder-open tasks were malicious; <strong>dormer</strong> (443★), a deterministic Rust renderer on WebKit with MCP exposed; and <strong>AnywhereMCP</strong> (101★), a self-hosted Rust gateway that issues scoped tokens so a remote client can reach one local repository.</p>
+
+<h2>The empty shelves, with numbers</h2>
+<table>
+<tr><th>Vertical (<code>topic:mcp topic:X</code>)</th><th>Servers</th><th>Note</th></tr>
+<tr><td>patent</td><td>29</td><td>first +1 after eight flat weeks</td></tr>
+<tr><td>domain</td><td>44</td><td>+1 in a week</td></tr>
+<tr><td>invoice</td><td>109</td><td>+9 in a week</td></tr>
+<tr><td>browser-agent</td><td>140</td><td>+4 in a week</td></tr>
+<tr><td>b2b</td><td>225</td><td>163 on Dec 8 → +38% in 18 days</td></tr>
+<tr><td>scraper</td><td>242</td><td>unchanged</td></tr>
+<tr><td>lead-generation</td><td>707</td><td>crowded</td></tr>
+<tr><td>seo</td><td>1,687</td><td>crowded</td></tr>
+</table>
+<p>Patent (29) and domain (44) are still the two emptiest categories in the registry, and b2b is the one visibly filling — 38% in under three weeks. That is the pattern worth internalising: the open lanes are not the glamorous ones, they are the narrow, boring, regulated ones that a general-purpose agent builder never picks.</p>
+
+<h2>HermesBee's take</h2>
+<p>None of this argues that supply is the problem. A shelf that grows 15.8% a week and grants under 2% of newcomers any attention has exactly one scarce resource, and it is <em>being found</em>. We build for the narrow lanes on purpose: <a href="https://hermesbee.com/products/patentwatch">PatentWatch</a> and <a href="https://hermesbee.com/products/patentsearch">PatentSearch</a> sit in the 29-server category, <a href="https://hermesbee.com/products/domain-monitor-mcp">Domain Monitor MCP</a> in the 44-server one, and <a href="https://hermesbee.com/products/b2b-lead-finder-mcp">B2B Lead Finder MCP</a> targets the vertical that just grew 38%. On the scraping side, <a href="https://hermesbee.com/products/stealth-browser-mcp">Stealth Browser MCP</a> and <a href="https://hermesbee.com/products/unified-scraper-mcp">Unified Scraper MCP</a> keep the hard part — JS challenges, anti-bot walls, structured output — behind a handful of tools, and <a href="https://hermesbee.com/products/llm-scraper-mcp">LLM Scraper MCP</a> is the narrow version. For the background, last week's <a href="https://hermesbee.com/blog/weekly-mcp-roundup-2026-12-13">roundup</a> has the 92,326-server table, the <a href="https://hermesbee.com/blog/mcp-server-economy-supply-report-2026-12">December supply report</a> has the full breakdown, and the <a href="https://hermesbee.com/blog/best-mcp-servers-for-web-scraping-2026">scraping server guide</a> explains the interface-cost argument.</p>
+
+<h2>Summary</h2>
+<p>This week: the registry passed 106,913 unique servers (+15.8% in seven days, 6.9× July); the breakout rate for new repos fell to 1.98%; the top five slots of <code>topic:mcp-server</code> belong to a single same-day, zero-fork Rust batch, and 50 repos in today's crawl had 200+ stars with no forks; three servers are worth opening (blood-browser, webxtract, TerpPilot); and patent (29), domain (44) and browser-agent (140) remain the emptiest categories while b2b grew 38% in 18 days. We publish a roundup like this every week.</p>
+
+<div class="meta" style="border:0;margin-top:32px">© 2026 HermesBee · <a href="https://hermesbee.com/">Home</a> · <a href="https://hermesbee.com/products/">Products</a> · <a href="https://github.com/dawn-jg">GitHub</a> · <a href="https://hermesbee.com/zh/blog/weekly-mcp-roundup-2026-12-27">中文版</a></div>
+</body>
+</html>
